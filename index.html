@@ -6933,9 +6933,1547 @@
         outline: none;
       }
 
+      /* ================= FULL-WIDTH LARGER HOME MATCH CENTER ================= */
+      .home-standings-section .container {
+        max-width: 1400px;
+      }
+
+      .home-standings-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 28px;
+      }
+
+      .standings-wrap--large .standings-head {
+        padding: 20px 26px;
+      }
+
+      .standings-wrap--large .standings-title {
+        font-size: 22px;
+        letter-spacing: 0.05em;
+      }
+
+      .standings-wrap--large .standings-table {
+        font-size: 15.5px;
+      }
+
+      .standings-wrap--large .standings-table thead th {
+        font-size: 12px;
+        padding: 14px 16px;
+      }
+
+      .standings-wrap--large .standings-table tbody td {
+        padding: 13px 16px;
+      }
+
+      .standings-wrap--large .club-crest-mini {
+        width: 26px;
+        height: 26px;
+      }
+
+      .standings-wrap--large .club-cell {
+        gap: 12px;
+        font-size: 15.5px;
+      }
+
+      .standings-wrap--large .standings-table td.pts {
+        font-size: 16.5px;
+      }
+
+      .standings-wrap--large .form-dots {
+        gap: 6px;
+      }
+
+      .standings-wrap--large .form-dot {
+        width: 22px;
+        height: 22px;
+        font-size: 11px;
+      }
+
+      .standings-wrap--large .standings-legend {
+        padding: 16px 26px;
+        font-size: 13px;
+      }
+
+      .recent-panel--wide {
+        padding: 24px 26px;
+      }
+
+      .recent-matches-grid {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .recent-matches-grid .recent-match-card {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 16px;
+        border-left: 1px solid var(--glass-border);
+        border-top: 2px solid var(--emerald-accent);
+      }
+
+      .recent-matches-grid .recent-match-card[data-res='L'] {
+        border-left-color: var(--glass-border);
+        border-top-color: #ef4444;
+      }
+
+      .recent-matches-grid .recent-match-card[data-res='D'] {
+        border-left-color: var(--glass-border);
+        border-top-color: #94a3b8;
+      }
+
+      .recent-matches-grid .recent-match-card:hover {
+        transform: translateY(-4px);
+      }
+
+      .recent-match-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .recent-match-bottom {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding-top: 10px;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      /* ================= HOME LATEST NEWS & PHOTO FRAMES WITH ZOOM + GLARE ================= */
+      .home-news-section {
+        background: rgba(4, 16, 10, 0.24);
+        padding: clamp(54px, 5.8vw, 84px) 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .home-news-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 22px;
+      }
+
+      .news-card,
+      .news-card:first-child {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 18px;
+        text-align: left;
+      }
+
+      .news-card:first-child {
+        grid-column: auto;
+      }
+
+      .news-card:nth-child(4),
+      .news-card:nth-child(5) {
+        grid-column: auto;
+      }
+
+      .news-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 22px;
+      }
+
+      .news-photo-frame {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 16 / 10;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        background: rgba(4, 18, 10, 0.8);
+        border-radius: 2px;
+        margin-bottom: 14px;
+      }
+
+      .news-photo-frame img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transform: scale(1.01) translate3d(0, 0, 0);
+        will-change: transform, filter;
+        transition:
+          transform 0.72s var(--ease-editorial),
+          filter 0.48s ease;
+        filter: saturate(1.04) contrast(1.03);
+      }
+
+      .news-card:hover .news-photo-frame {
+        border-color: rgba(74, 222, 128, 0.68);
+        box-shadow: inset 0 0 36px rgba(34, 197, 94, 0.2);
+      }
+
+      .news-card:hover .news-photo-frame::before,
+      .news-card:hover .news-photo-frame::after {
+        width: 24px;
+        height: 24px;
+        opacity: 1;
+      }
+
+      .news-card:hover .news-photo-frame img {
+        transform: scale(1.09) translate3d(var(--px, 0px), var(--py, 0px), 0);
+        filter: saturate(1.14) contrast(1.08) brightness(1.06);
+      }
+
+      .news-photo-glare {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        z-index: 4;
+        background:
+          radial-gradient(
+            260px circle at var(--mx, 50%) var(--my, 50%),
+            rgba(255, 255, 255, 0.24) 0%,
+            rgba(74, 222, 128, 0.22) 34%,
+            transparent 70%
+          ),
+          linear-gradient(
+            180deg,
+            rgba(4, 16, 10, 0.06) 0%,
+            rgba(4, 16, 10, 0.56) 100%
+          );
+        opacity: 0.55;
+        transition: opacity 0.34s ease;
+      }
+
+      .news-card:hover .news-photo-glare {
+        opacity: 1;
+      }
+
+      .news-photo-frame .news-photo-sweep {
+        position: absolute;
+        inset: 0;
+        z-index: 4;
+        pointer-events: none;
+        background: linear-gradient(
+          112deg,
+          transparent 18%,
+          rgba(255, 255, 255, 0.22) 48%,
+          rgba(74, 222, 128, 0.24) 55%,
+          transparent 78%
+        );
+        transform: translateX(-135%);
+      }
+
+      .news-card:hover .news-photo-frame .news-photo-sweep {
+        animation: emeraldLightSweep 0.84s var(--ease-editorial) forwards;
+      }
+
+      .news-photo-tag {
+        position: absolute;
+        left: 12px;
+        bottom: 10px;
+        z-index: 6;
+        padding: 4px 9px;
+        background: rgba(5, 19, 11, 0.82);
+        border: 1px solid rgba(74, 222, 128, 0.42);
+        font-family: var(--font-mono);
+        font-size: 10.5px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--emerald-bright);
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+      }
+
+      .news-card-body {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        flex: 1;
+      }
+
+      .news-card-foot {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-top: 12px;
+        border-top: 1px solid var(--glass-border);
+      }
+
+      /* ================= COMPACT ABOUT CLUB SECTION (HOME) ================= */
+      .club-about-section {
+        background:
+          radial-gradient(
+            ellipse at 50% 0%,
+            rgba(16, 185, 129, 0.14) 0%,
+            transparent 60%
+          ),
+          rgba(3, 18, 10, 0.32);
+        padding: clamp(54px, 5.8vw, 84px) 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .club-about-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+        gap: clamp(24px, 3.6vw, 48px);
+        align-items: stretch;
+      }
+
+      .club-about-copy {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 22px;
+      }
+
+      .club-about-lead {
+        margin: 0;
+        font-size: 15.5px;
+        line-height: 1.66;
+        color: var(--ink-glass-secondary);
+      }
+
+      .club-about-facts {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .club-about-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .club-about-media {
+        min-height: 360px;
+        border-radius: 2px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .club-about-media img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transform: scale(1.02);
+        transition:
+          transform 0.72s var(--ease-editorial),
+          filter 0.45s ease;
+      }
+
+      .club-about-media:hover img {
+        transform: scale(1.08) translate3d(var(--px, 0px), var(--py, 0px), 0);
+        filter: contrast(1.06) brightness(1.06);
+      }
+
+      .club-about-caption {
+        position: absolute;
+        left: 18px;
+        right: 18px;
+        bottom: 18px;
+        z-index: 6;
+        padding: 14px 16px;
+        background: rgba(5, 19, 11, 0.8);
+        border: 1px solid rgba(134, 239, 172, 0.34);
+        border-left: 2px solid var(--emerald-accent);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+      }
+
+      .club-about-caption-kicker {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--emerald-bright);
+        margin-bottom: 4px;
+      }
+
+      .club-about-caption-text {
+        font-family: var(--font-display);
+        font-size: 17px;
+        letter-spacing: 0.03em;
+        text-transform: uppercase;
+        color: #ffffff;
+      }
+
+      /* ================= LIDAFC-STYLE DRAGGABLE 3D SQUAD CAROUSEL & DOSSIER ================= */
+      :root {
+        --cursor-grab: grab;
+        --cursor-grabbing: grabbing;
+      }
+
+      .squad-toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+        margin-bottom: 18px;
+      }
+
+      .squad-toolbar .filter-bar {
+        margin-bottom: 0;
+      }
+
+      .carousel-controls-bar {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .carousel-counter {
+        font-family: var(--font-mono);
+        font-size: 17px;
+        font-weight: 700;
+        color: #ffffff;
+        letter-spacing: 0.04em;
+      }
+
+      .carousel-counter-sep {
+        color: var(--ink-glass-muted);
+        margin: 0 3px;
+      }
+
+      .btn-circle {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        border: 1px solid rgba(255, 255, 255, 0.24);
+        background: rgba(6, 20, 12, 0.72);
+        color: #ffffff;
+        font-size: 18px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        transition:
+          background-color 0.22s ease,
+          border-color 0.22s ease,
+          transform 0.22s var(--ease-editorial);
+      }
+
+      .btn-circle:hover {
+        background: var(--emerald-core);
+        border-color: var(--emerald-bright);
+        transform: scale(1.08);
+      }
+
+      .carousel-progress-shell {
+        margin-bottom: 26px;
+      }
+
+      .carousel-progress-track {
+        width: 100%;
+        height: 2px;
+        background: rgba(255, 255, 255, 0.14);
+        margin-bottom: 12px;
+        overflow: hidden;
+      }
+
+      .carousel-progress-fill {
+        height: 100%;
+        width: 4%;
+        background: linear-gradient(90deg, var(--emerald-core), var(--emerald-bright), #ffffff);
+        transition: width 0.45s var(--ease-editorial);
+      }
+
+      .carousel-dots {
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        gap: 8px;
+        padding-bottom: 6px;
+        scrollbar-width: thin;
+        scrollbar-color: rgba(74, 222, 128, 0.45) rgba(255, 255, 255, 0.05);
+      }
+
+      .carousel-dot {
+        flex: 0 0 auto;
+        min-width: 104px;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 2px;
+        padding: 7px 10px 8px;
+        background: rgba(6, 20, 12, 0.5);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-bottom: 2px solid transparent;
+        color: var(--ink-glass-muted);
+        text-align: left;
+        transition:
+          border-color 0.22s ease,
+          color 0.22s ease,
+          background-color 0.22s ease;
+      }
+
+      .carousel-dot:hover,
+      .carousel-dot.is-active {
+        background: rgba(0, 148, 64, 0.24);
+        border-color: rgba(74, 222, 128, 0.4);
+        border-bottom-color: var(--emerald-bright);
+        color: #ffffff;
+      }
+
+      .dot-num {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--emerald-bright);
+      }
+
+      .dot-surname {
+        font-family: var(--font-display);
+        font-size: 14px;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.02em;
+        white-space: nowrap;
+      }
+
+      .player-showcase-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
+        gap: clamp(28px, 4.2vw, 54px);
+        align-items: stretch;
+      }
+
+      .player-viewport {
+        position: relative;
+        min-height: 540px;
+        display: flex;
+        align-items: stretch;
+        justify-content: center;
+        padding: 0 32px;
+        perspective: 1200px;
+        touch-action: pan-y;
+        user-select: none;
+        cursor: var(--cursor-grab);
+      }
+
+      .player-viewport.is-dragging {
+        cursor: var(--cursor-grabbing);
+      }
+
+      .player-deck-ghost {
+        position: absolute;
+        top: 26px;
+        bottom: 26px;
+        width: 78%;
+        background: linear-gradient(
+          155deg,
+          rgba(7, 26, 15, 0.84) 0%,
+          rgba(4, 15, 9, 0.92) 100%
+        );
+        border: 1px solid var(--glass-border);
+        box-shadow: 0 22px 46px rgba(0, 0, 0, 0.5);
+        z-index: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        padding: 20px;
+        color: var(--ink-glass-muted);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        transition:
+          transform 0.38s var(--ease-editorial),
+          border-color 0.25s ease,
+          background-color 0.25s ease;
+      }
+
+      .player-deck-ghost.is-prev {
+        left: 0;
+        align-items: flex-start;
+        transform: translate3d(-4px, 8px, -60px) rotateY(14deg) scale(0.92);
+      }
+
+      .player-deck-ghost.is-next {
+        right: 0;
+        align-items: flex-end;
+        transform: translate3d(4px, 8px, -60px) rotateY(-14deg) scale(0.92);
+      }
+
+      .player-deck-ghost:hover {
+        border-color: var(--emerald-bright);
+        background: rgba(8, 34, 19, 0.9);
+      }
+
+      .ghost-num {
+        font-family: var(--font-mono);
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--emerald-bright);
+      }
+
+      .ghost-name {
+        font-family: var(--font-display);
+        font-size: 16px;
+        font-weight: 500;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.78);
+      }
+
+      .player-card-3d {
+        position: relative;
+        z-index: 3;
+        width: 100%;
+        min-height: 540px;
+        background: rgba(6, 20, 12, 0.76);
+        border: 1px solid var(--glass-border-strong);
+        border-top: 2px solid var(--emerald-accent);
+        box-shadow: 0 32px 72px rgba(0, 0, 0, 0.62);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        transform-style: preserve-3d;
+        will-change: transform;
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+      }
+
+      .player-card-sheen {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        z-index: 5;
+        background: radial-gradient(
+          340px circle at var(--mx, 50%) var(--my, 50%),
+          rgba(74, 222, 128, 0.2),
+          rgba(255, 255, 255, 0.06) 36%,
+          transparent 72%
+        );
+        opacity: 0;
+        transition: opacity 0.3s ease;
+      }
+
+      .player-card-3d:hover .player-card-sheen,
+      .player-viewport.is-dragging .player-card-sheen {
+        opacity: 1;
+      }
+
+      .player-plate {
+        position: relative;
+        flex: 1;
+        width: 100%;
+        min-height: 472px;
+        overflow: hidden;
+        padding: 20px;
+        display: flex;
+        align-items: stretch;
+        background: radial-gradient(
+          circle at 50% 28%,
+          rgba(0, 148, 64, 0.24) 0%,
+          rgba(5, 17, 10, 0.88) 76%
+        );
+      }
+
+      .plate-photo-frame {
+        position: relative;
+        width: 100%;
+        min-height: 432px;
+        overflow: hidden;
+        border: 1px solid rgba(134, 239, 172, 0.32);
+        background: rgba(4, 15, 9, 0.76);
+      }
+
+      .plate-photo-frame::before,
+      .plate-photo-frame::after {
+        content: '';
+        position: absolute;
+        width: 22px;
+        height: 22px;
+        border-color: var(--emerald-bright);
+        border-style: solid;
+        z-index: 5;
+        pointer-events: none;
+        transition:
+          width 0.35s var(--ease-editorial),
+          height 0.35s var(--ease-editorial);
+      }
+
+      .plate-photo-frame::before {
+        top: 12px;
+        left: 12px;
+        border-width: 2px 0 0 2px;
+      }
+
+      .plate-photo-frame::after {
+        right: 12px;
+        bottom: 12px;
+        border-width: 0 2px 2px 0;
+      }
+
+      .player-card-3d:hover .plate-photo-frame::before,
+      .player-card-3d:hover .plate-photo-frame::after {
+        width: 30px;
+        height: 30px;
+      }
+
+      .plate-photo {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 22%;
+        display: block;
+        transition:
+          transform 0.75s var(--ease-editorial),
+          filter 0.5s ease;
+      }
+
+      .player-card-3d:hover .plate-photo {
+        transform: scale(1.06);
+        filter: contrast(1.06) brightness(1.06);
+      }
+
+      .plate-empty-slot {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        padding: 28px 24px 104px;
+        text-align: center;
+        background:
+          radial-gradient(
+            circle at 50% 40%,
+            rgba(34, 197, 94, 0.16) 0%,
+            rgba(4, 15, 9, 0.92) 72%
+          );
+      }
+
+      .plate-empty-crest {
+        width: 88px;
+        height: 88px;
+        object-fit: contain;
+        opacity: 0.72;
+        filter: drop-shadow(0 10px 26px rgba(0, 148, 64, 0.45));
+        transition: transform 0.55s var(--ease-editorial), opacity 0.35s ease;
+      }
+
+      .player-card-3d:hover .plate-empty-crest {
+        transform: scale(1.08);
+        opacity: 0.95;
+      }
+
+      .plate-empty-num {
+        font-family: var(--font-display);
+        font-size: 62px;
+        font-weight: 700;
+        line-height: 0.95;
+        color: rgba(255, 255, 255, 0.14);
+        letter-spacing: 0.04em;
+      }
+
+      .plate-empty-label {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: rgba(187, 247, 208, 0.68);
+        border: 1px dashed rgba(134, 239, 172, 0.32);
+        padding: 6px 12px;
+      }
+
+      .plate-scrim {
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+        background: linear-gradient(
+          to top,
+          rgba(4, 15, 9, 0.94) 0%,
+          rgba(4, 15, 9, 0.52) 24%,
+          rgba(4, 15, 9, 0) 52%
+        );
+        pointer-events: none;
+      }
+
+      .plate-frame-meta {
+        position: absolute;
+        left: 20px;
+        right: 20px;
+        bottom: 18px;
+        z-index: 4;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        color: #ffffff;
+      }
+
+      .plate-corner-id {
+        display: flex;
+        align-items: baseline;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .plate-jersey-num {
+        font-family: var(--font-display);
+        font-size: 36px;
+        font-weight: 700;
+        line-height: 1;
+        color: var(--emerald-bright);
+      }
+
+      .plate-jersey-surname {
+        font-family: var(--font-display);
+        font-size: 25px;
+        font-weight: 500;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: #ffffff;
+      }
+
+      .plate-meta-bar {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-family: var(--font-mono);
+        font-size: 12px;
+        color: rgba(232, 246, 238, 0.78);
+      }
+
+      .player-card-footer {
+        position: relative;
+        z-index: 4;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 13px 20px;
+        border-top: 1px solid var(--glass-border);
+        background: rgba(4, 14, 8, 0.88);
+      }
+
+      .drag-hint {
+        font-family: var(--font-mono);
+        font-size: 11.5px;
+        letter-spacing: 0.04em;
+        color: var(--ink-glass-muted);
+      }
+
+      .player-dossier {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 20px;
+        padding: 4px 0;
+      }
+
+      .dossier-head {
+        display: flex;
+        align-items: baseline;
+        gap: 18px;
+        padding-bottom: 16px;
+        border-bottom: 1px solid var(--glass-border);
+      }
+
+      .dossier-number {
+        font-family: var(--font-display);
+        font-size: clamp(44px, 4.4vw, 64px);
+        font-weight: 600;
+        line-height: 0.92;
+        color: var(--emerald-bright);
+      }
+
+      .dossier-role {
+        font-family: var(--font-mono);
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--emerald-bright);
+        margin-bottom: 6px;
+      }
+
+      .dossier-name {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: clamp(30px, 3.2vw, 46px);
+        font-weight: 500;
+        text-transform: uppercase;
+        line-height: 1.04;
+        color: #ffffff;
+      }
+
+      .dossier-bio-box {
+        padding: 16px 18px;
+        background: var(--glass-card);
+        border: 1px solid var(--glass-border);
+        border-left: 2px solid var(--emerald-bright);
+        font-size: 15px;
+        line-height: 1.58;
+        color: var(--ink-glass-secondary);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+      }
+
+      .dossier-cards {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .dossier-card {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 16px;
+        padding: 13px 16px;
+        background: rgba(6, 20, 12, 0.56);
+        border: 1px solid var(--glass-border);
+        border-left: 2px solid var(--emerald-accent);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        transition:
+          border-color 0.24s ease,
+          background-color 0.24s ease,
+          transform 0.28s var(--ease-editorial);
+      }
+
+      .dossier-card:hover {
+        border-color: var(--glass-border-strong);
+        border-left-color: var(--emerald-bright);
+        background: rgba(0, 148, 64, 0.22);
+        transform: translateX(4px);
+      }
+
+      .dossier-card-label {
+        font-family: var(--font-mono);
+        font-size: 11.5px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--ink-glass-muted);
+      }
+
+      .dossier-card-val {
+        font-weight: 500;
+        font-size: 15px;
+        color: #ffffff;
+        text-align: right;
+      }
+
+      .dossier-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .coaching-staff-block {
+        margin-top: 46px;
+        padding-top: 32px;
+        border-top: 1px solid var(--glass-border);
+      }
+
+      .coaching-staff-title {
+        font-family: var(--font-display);
+        font-size: 24px;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: #ffffff;
+        margin: 0 0 18px;
+      }
+
+      .coaching-staff-grid {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .staff-card {
+        position: relative;
+        overflow: hidden;
+        background: var(--glass-card);
+        border: 1px solid var(--glass-border);
+        border-top: 2px solid var(--emerald-accent);
+        padding: 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        text-align: left;
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        transition:
+          border-color 0.24s ease,
+          transform 0.3s var(--ease-editorial),
+          background-color 0.24s ease;
+      }
+
+      .staff-card:hover {
+        border-color: var(--glass-border-strong);
+        border-top-color: var(--emerald-bright);
+        background: var(--glass-card-hover);
+        transform: translateY(-4px);
+      }
+
+      .staff-photo-frame {
+        position: relative;
+        width: min(100%, 168px);
+        margin: 0 auto;
+        aspect-ratio: 3 / 4;
+        border: 1px dashed rgba(134, 239, 172, 0.3);
+        background: radial-gradient(
+          circle at 50% 42%,
+          rgba(0, 148, 64, 0.2) 0%,
+          rgba(4, 15, 9, 0.86) 80%
+        );
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+      }
+
+      .staff-photo-frame img {
+        width: 40px;
+        height: 40px;
+        object-fit: contain;
+        opacity: 0.72;
+      }
+
+      .staff-photo-frame span {
+        font-family: var(--font-mono);
+        font-size: 9.5px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--ink-glass-muted);
+      }
+
+      .staff-role {
+        font-family: var(--font-mono);
+        font-size: 10.5px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--emerald-bright);
+      }
+
+      .staff-name {
+        font-family: var(--font-display);
+        font-size: 17px;
+        font-weight: 500;
+        text-transform: uppercase;
+        color: #ffffff;
+        line-height: 1.15;
+      }
+
+      .staff-meta {
+        font-size: 12.5px;
+        line-height: 1.45;
+        color: var(--ink-glass-secondary);
+      }
+
+      /* ================= REFINED WIDE LAYOUTS, COLLECTOR SQUAD CARDS & PHOTO-FRAME STORE ================= */
+      #homeNews .container,
+      #editorialSection .container {
+        max-width: min(1580px, 95vw);
+      }
+
+      #squadSection .container {
+        max-width: min(1540px, 95vw);
+      }
+
+      #clubStore .container {
+        max-width: min(1480px, 95vw);
+      }
+
+      /* Honors Marquee — Spelled-out Achievements */
+      .logo-cell {
+        min-width: auto;
+        padding: 0 38px;
+        gap: 12px;
+        white-space: nowrap;
+      }
+
+      .logo-cell::after {
+        content: '◆';
+        font-size: 9px;
+        right: -4px;
+        color: rgba(74, 222, 128, 0.72);
+      }
+
+      .honor-label {
+        font-size: 14.5px;
+        letter-spacing: 0.015em;
+      }
+
+      /* Wider News Cards on Home & News Page */
+      .home-news-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 26px;
+      }
+
+      .news-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 30px;
+      }
+
+      .news-card,
+      .news-card:first-child {
+        padding: 22px;
+        gap: 18px;
+      }
+
+      .news-photo-frame {
+        aspect-ratio: 16 / 9;
+        margin-bottom: 16px;
+        padding: 18px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background:
+          radial-gradient(circle at 50% 38%, rgba(0, 148, 64, 0.22) 0%, rgba(4, 16, 9, 0.9) 76%);
+      }
+
+      .news-frame-inner {
+        position: relative;
+        z-index: 3;
+        width: 100%;
+        height: 100%;
+        border: 1px dashed rgba(134, 239, 172, 0.34);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 16px;
+        text-align: center;
+        transform: scale(1) translate3d(0, 0, 0);
+        will-change: transform;
+        transition:
+          transform 0.68s var(--ease-editorial),
+          border-color 0.34s ease,
+          background-color 0.34s ease;
+      }
+
+      .news-card:hover .news-frame-inner,
+      .modal-article-photo:hover .news-frame-inner {
+        transform: scale(1.045) translate3d(var(--px, 0px), var(--py, 0px), 0);
+        border-color: rgba(74, 222, 128, 0.72);
+        background-color: rgba(0, 148, 64, 0.08);
+      }
+
+      .news-photo-frame .news-frame-crest {
+        width: 52px;
+        height: 52px;
+        object-fit: contain;
+        opacity: 0.78;
+        transform: scale(1);
+        filter: drop-shadow(0 8px 18px rgba(0, 148, 64, 0.45));
+        transition:
+          transform 0.6s var(--ease-editorial),
+          opacity 0.34s ease;
+      }
+
+      .news-card:hover .news-photo-frame .news-frame-crest,
+      .modal-article-photo:hover .news-frame-crest {
+        transform: scale(1.08);
+        opacity: 0.96;
+        filter: drop-shadow(0 8px 20px rgba(74, 222, 128, 0.55));
+      }
+
+      .news-frame-slot-label {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: rgba(187, 247, 208, 0.78);
+      }
+
+      .news-title {
+        font-size: clamp(20px, 1.45vw, 25px);
+        line-height: 1.24;
+      }
+
+      .news-summary {
+        font-size: 15px;
+        line-height: 1.62;
+      }
+
+      /* Wide Article Reading Modal */
+      .modal-card.modal-card--article {
+        max-width: min(1060px, 94vw);
+        padding: clamp(26px, 3.2vw, 46px);
+      }
+
+      .modal-card--article .modal-article-photo {
+        aspect-ratio: 21 / 9;
+        max-height: 360px;
+        margin-bottom: 24px;
+      }
+
+      .modal-article-photo:hover .news-photo-sweep {
+        animation: emeraldLightSweep 0.84s var(--ease-editorial) forwards;
+      }
+
+      .modal-card--article .modal-kicker {
+        font-size: 12.5px;
+        margin-bottom: 6px;
+      }
+
+      .modal-card--article .modal-title {
+        font-size: clamp(26px, 2.5vw, 38px);
+        line-height: 1.14;
+        margin: 0 0 20px;
+        max-width: 28ch;
+      }
+
+      .modal-card--article .modal-note {
+        font-size: 16.5px;
+        line-height: 1.74;
+        margin: 0 0 16px;
+        color: rgba(236, 249, 242, 0.92);
+      }
+
+      /* Collector-Edition Squad Cards with Narrow Portrait Photo Frames */
+      .player-showcase-grid {
+        grid-template-columns: minmax(0, 450px) minmax(0, 1fr);
+        gap: clamp(28px, 3.8vw, 54px);
+      }
+
+      .player-viewport {
+        min-height: 560px;
+        width: 100%;
+        max-width: 450px;
+        margin: 0 auto;
+        padding: 0 32px;
+      }
+
+      .player-card-3d {
+        min-height: 560px;
+        max-width: 386px;
+        margin: 0 auto;
+        background:
+          linear-gradient(145deg, rgba(10, 38, 21, 0.86) 0%, rgba(4, 15, 9, 0.94) 58%, rgba(6, 28, 16, 0.92) 100%);
+        border: 1px solid rgba(134, 239, 172, 0.36);
+        border-top: 3px solid var(--emerald-bright);
+        box-shadow:
+          0 36px 84px rgba(0, 0, 0, 0.68),
+          inset 0 1px 0 rgba(255, 255, 255, 0.16),
+          inset 0 0 48px rgba(0, 148, 64, 0.12);
+        clip-path: polygon(
+          0 0,
+          calc(100% - 28px) 0,
+          100% 28px,
+          100% 100%,
+          28px 100%,
+          0 calc(100% - 28px)
+        );
+      }
+
+      .player-card-3d::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        z-index: 1;
+        background:
+          repeating-linear-gradient(
+            -45deg,
+            rgba(74, 222, 128, 0.032) 0px,
+            rgba(74, 222, 128, 0.032) 2px,
+            transparent 2px,
+            transparent 16px
+          );
+      }
+
+      .player-plate {
+        min-height: 492px;
+        padding: 20px 22px 18px;
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+        background:
+          radial-gradient(circle at 82% 14%, rgba(74, 222, 128, 0.22) 0%, transparent 46%),
+          radial-gradient(circle at 18% 82%, rgba(0, 148, 64, 0.22) 0%, transparent 50%),
+          transparent;
+      }
+
+      .plate-card-topbar {
+        position: relative;
+        z-index: 4;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid rgba(134, 239, 172, 0.22);
+      }
+
+      .plate-club-mark {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-family: var(--font-mono);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: rgba(232, 246, 238, 0.86);
+      }
+
+      .plate-club-mark img {
+        width: 24px;
+        height: 24px;
+        object-fit: contain;
+        filter: drop-shadow(0 2px 8px rgba(0, 148, 64, 0.5));
+      }
+
+      .plate-role-ribbon {
+        padding: 4px 11px;
+        background: linear-gradient(90deg, rgba(0, 148, 64, 0.38), rgba(74, 222, 128, 0.2));
+        border: 1px solid rgba(74, 222, 128, 0.48);
+        font-family: var(--font-mono);
+        font-size: 10.5px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: #dcfce7;
+      }
+
+      .plate-photo-frame {
+        flex: 1;
+        width: min(100%, 300px);
+        margin: 0 auto;
+        min-height: 400px;
+        border: 1px solid rgba(134, 239, 172, 0.34);
+        background:
+          radial-gradient(circle at 50% 34%, rgba(16, 185, 129, 0.16) 0%, rgba(3, 14, 8, 0.92) 74%);
+        box-shadow: inset 0 0 42px rgba(0, 0, 0, 0.58);
+      }
+
+      .plate-bg-watermark {
+        position: absolute;
+        top: 10px;
+        right: 16px;
+        z-index: 1;
+        font-family: var(--font-display);
+        font-size: clamp(78px, 6.2vw, 112px);
+        font-weight: 700;
+        line-height: 0.85;
+        letter-spacing: -0.02em;
+        color: rgba(74, 222, 128, 0.08);
+        pointer-events: none;
+        user-select: none;
+      }
+
+      .plate-frame-meta {
+        left: 14px;
+        right: 14px;
+        bottom: 14px;
+        padding: 10px 13px;
+        background: rgba(4, 16, 9, 0.72);
+        border: 1px solid rgba(134, 239, 172, 0.28);
+        border-left: 3px solid var(--emerald-bright);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+      }
+
+      .plate-jersey-num {
+        font-size: 30px;
+      }
+
+      .plate-jersey-surname {
+        font-size: 21px;
+        overflow-wrap: anywhere;
+      }
+
+      .dossier-cards {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .dossier-card {
+        padding: 15px 18px;
+        background: linear-gradient(90deg, rgba(8, 30, 17, 0.72), rgba(5, 18, 10, 0.56));
+        border: 1px solid rgba(134, 239, 172, 0.22);
+        border-left: 3px solid var(--emerald-bright);
+      }
+
+      .dossier-card-val {
+        font-size: 16px;
+        font-weight: 600;
+      }
+
+      /* Store Photo Frames Only (No Booking Controls) */
+      .store-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 26px;
+      }
+
+      .kit-card {
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+
+      .kit-photo-frame {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        overflow: hidden;
+        border: 1px solid rgba(134, 239, 172, 0.3);
+        background:
+          radial-gradient(circle at 50% 38%, rgba(0, 148, 64, 0.22) 0%, rgba(4, 16, 9, 0.9) 76%);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        padding: 24px;
+        text-align: center;
+        transition:
+          border-color 0.32s ease,
+          box-shadow 0.32s ease;
+      }
+
+      .kit-card:hover .kit-photo-frame {
+        border-color: rgba(74, 222, 128, 0.7);
+        box-shadow: inset 0 0 38px rgba(34, 197, 94, 0.2);
+      }
+
+      .kit-card:hover .kit-photo-frame .news-photo-glare,
+      .modal-article-photo:hover .news-photo-glare {
+        opacity: 1;
+      }
+
+      .kit-photo-frame .news-photo-sweep {
+        position: absolute;
+        inset: 0;
+        z-index: 4;
+        pointer-events: none;
+        background: linear-gradient(
+          112deg,
+          transparent 18%,
+          rgba(255, 255, 255, 0.2) 48%,
+          rgba(74, 222, 128, 0.24) 55%,
+          transparent 78%
+        );
+        transform: translateX(-135%);
+      }
+
+      .kit-card:hover .kit-photo-frame .news-photo-sweep {
+        animation: emeraldLightSweep 0.84s var(--ease-editorial) forwards;
+      }
+
+      .kit-frame-inner {
+        position: relative;
+        z-index: 3;
+        width: 100%;
+        height: 100%;
+        border: 1px dashed rgba(134, 239, 172, 0.34);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        padding: 18px;
+        transition:
+          transform 0.6s var(--ease-editorial),
+          border-color 0.32s ease;
+      }
+
+      .kit-card:hover .kit-frame-inner {
+        transform: scale(1.035);
+        border-color: rgba(74, 222, 128, 0.65);
+      }
+
+      .kit-frame-crest {
+        width: 62px;
+        height: 62px;
+        object-fit: contain;
+        opacity: 0.82;
+        filter: drop-shadow(0 8px 20px rgba(0, 148, 64, 0.45));
+      }
+
+      .kit-frame-slot-label {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: rgba(187, 247, 208, 0.8);
+      }
+
+      .kit-body {
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .kit-desc {
+        font-size: 14.5px;
+        line-height: 1.62;
+        margin: 0;
+      }
+
+      /* Footer Socials Only */
+      .footer-links {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .footer-social-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 7px 14px;
+        background: rgba(6, 24, 14, 0.66);
+        border: 1px solid rgba(134, 239, 172, 0.28);
+        color: #ffffff;
+        font-family: var(--font-mono);
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        text-decoration: none;
+        transition:
+          background-color 0.22s ease,
+          border-color 0.22s ease,
+          color 0.22s ease,
+          transform 0.22s var(--ease-editorial);
+      }
+
+      .footer-social-link:hover {
+        background: rgba(0, 148, 64, 0.34);
+        border-color: var(--emerald-bright);
+        color: var(--emerald-bright);
+        transform: translateY(-2px);
+      }
+
       @media (max-width: 1120px) {
-        .home-standings-grid {
+        .home-standings-grid,
+        .club-about-grid,
+        .player-showcase-grid {
           grid-template-columns: 1fr;
+        }
+        .recent-matches-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .home-news-grid,
+        .news-grid,
+        .store-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .coaching-staff-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
         }
       }
 
@@ -6945,12 +8483,42 @@
         }
       }
 
-      @media (max-width: 600px) {
-        .hero-highlights-grid {
+      @media (max-width: 640px) {
+        .hero-highlights-grid,
+        .recent-matches-grid,
+        .home-news-grid,
+        .news-grid,
+        .store-grid,
+        .club-about-facts,
+        .coaching-staff-grid {
           grid-template-columns: 1fr;
+        }
+        .player-viewport {
+          padding: 0 12px;
+          min-height: 480px;
+        }
+        .player-card-3d {
+          min-height: 480px;
+        }
+        .player-plate {
+          min-height: 420px;
+          padding: 16px;
+        }
+        .plate-photo-frame {
+          min-height: 360px;
+        }
+        .player-deck-ghost {
+          display: none;
         }
         .form-col-hide-xs {
           display: none;
+        }
+        .standings-wrap--large .standings-table {
+          font-size: 13.5px;
+        }
+        .standings-wrap--large .standings-table thead th,
+        .standings-wrap--large .standings-table tbody td {
+          padding: 10px 8px;
         }
       }
     </style>
@@ -6976,14 +8544,12 @@
 
         <nav class="desktop-nav" aria-label="Основная навигация">
           <a href="#/" data-route="home" class="is-active" aria-current="page">Главная</a>
-          <a href="#/matches" data-route="matches">Матч-центр</a>
           <a href="#/squad" data-route="squad">Состав и штаб</a>
           <a href="#/news" data-route="news">Новости</a>
           <a href="#/shop" data-route="shop">Магазин</a>
         </nav>
 
         <div class="topbar-actions">
-          <a href="#/shop" data-route="shop" class="btn-primary">Клубный магазин</a>
           <button
             type="button"
             class="menu-btn"
@@ -7000,7 +8566,6 @@
 
       <nav class="nav-dropdown" id="navDropdown" aria-label="Разделы портала">
         <a href="#/" data-route="home" class="is-active" aria-current="page">Главная страница</a>
-        <a href="#/matches" data-route="matches">Матч-центр и таблица</a>
         <a href="#/squad" data-route="squad">Состав и руководство</a>
         <a href="#/news" data-route="news">Новости и летопись</a>
         <a href="#/shop" data-route="shop">Клубный магазин</a>
@@ -7038,13 +8603,6 @@
           <div class="proof-row">
             <div class="proof-line proof-line--left" aria-hidden="true"></div>
             <div class="proof-inner">
-              <div class="avatar-stack" aria-hidden="true">
-                <span class="avatar avatar--crest"></span>
-                <span class="avatar avatar--p1"></span>
-                <span class="avatar avatar--p2"></span>
-                <span class="avatar avatar--year">49</span>
-              </div>
-              <span class="proof-divider" aria-hidden="true"></span>
               <span class="proof-text">Молодечно · Основан в 1949 · Стадион «Городской»</span>
             </div>
             <div class="proof-line proof-line--right" aria-hidden="true"></div>
@@ -7084,87 +8642,34 @@
         <div class="logo-track" id="logoTrack">
           <div class="logo-set">
             <div class="logo-cell">
-              <span class="honor-accent">2024</span>
-              <span class="honor-label">Победитель Первой лиги</span>
-            </div>
-            <div class="logo-cell">
-              <span class="honor-accent">2×</span>
-              <span class="honor-label">Чемпион БССР (1963, 1991)</span>
-            </div>
-            <div class="logo-cell">
               <span class="honor-serif">1949 — 2026</span>
             </div>
             <div class="logo-cell">
-              <span class="honor-accent">1991</span>
-              <span class="honor-label">Кубок Миллионов СССР</span>
+              <span class="honor-accent">БССР</span>
+              <span class="honor-label">Двукратный чемпион БССР (1963, 1991)</span>
             </div>
             <div class="logo-cell">
-              <span class="honor-accent">2×</span>
-              <span class="honor-label">Кубок БССР (1990, 1991)</span>
+              <span class="honor-accent">СССР</span>
+              <span class="honor-label">Обладатель Кубка Миллионов СССР</span>
             </div>
             <div class="logo-cell">
-              <span class="honor-accent">4 560</span>
-              <span class="honor-label">Стадион «Городской»</span>
-            </div>
-            <div class="logo-cell">
-              <span class="honor-accent">4-Е</span>
-              <span class="honor-label">Высшая лига 1994/95</span>
-            </div>
-            <div class="logo-cell">
-              <span class="honor-accent">54 ОЧК</span>
-              <span class="honor-label">Первая лига 2026</span>
+              <span class="honor-accent">Д2</span>
+              <span class="honor-label">Двукратный победитель Первой лиги Беларуси (2000, 2024)</span>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- ================= LIVE BELARUS FIRST LEAGUE STANDINGS & LAST 5 MATCHES ================= -->
+      <!-- ================= MATCH CENTER: FULL FIRST LEAGUE STANDINGS & LAST 5 MATCHES ================= -->
       <section class="home-standings-section" id="homeStandings">
         <div class="container">
-          <div class="band-header">
-            <div>
-              <div class="band-kicker" id="homeStandingsSeason">
-                MAXLINE-Первая лига Беларуси · Сезон 2026
-              </div>
-              <h2 class="band-title">
-                <span class="mask-clip">
-                  <span class="mask-inner">Турнирная таблица и последние 5 матчей</span>
-                </span>
-              </h2>
-            </div>
-            <p class="band-sub" id="homeStandingsSummary">
-              Актуальное положение в Первой лиге Беларуси по футболу с автоматической
-              синхронизацией через Google Search и формой команд за последние 5 туров.
-            </p>
-          </div>
-
-          <div class="sync-bar reveal-card">
-            <div class="sync-status">
-              <span class="sync-pulse" aria-hidden="true"></span>
-              <span id="syncStatusText">Подключение к таблице Google Search…</span>
-            </div>
-            <div class="sync-actions">
-              <a
-                href="https://share.google/wsCtAi6N0KF1vQfbc"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn-outline"
-              >
-                Таблица в Google ↗
-              </a>
-              <button type="button" class="btn-outline" id="homeRefreshStandingsBtn">
-                Обновить данные
-              </button>
-            </div>
-          </div>
-
-          <div class="home-standings-grid">
-            <div class="standings-wrap reveal-card">
+          <div class="home-standings-stack">
+            <div class="standings-wrap standings-wrap--large reveal-card">
               <div class="standings-head">
-                <span class="standings-title" id="homeTableTitle">Первая лига · 18 команд</span>
-                <button type="button" class="btn-outline" id="homeToggleTableBtn">
-                  Показать все 18 команд
-                </button>
+                <span class="standings-title" id="homeTableTitle">
+                  Полная турнирная таблица Первой лиги · Все 18 клубов
+                </span>
+                <span class="recent-summary-pill" id="homeRoundBadge">34 тура</span>
               </div>
               <div class="standings-scroll">
                 <table class="standings-table">
@@ -7188,178 +8693,124 @@
               <div class="standings-legend">
                 <div class="legend-items">
                   <span class="legend-item">
-                    <span class="legend-bar legend-bar--promo"></span>1–2: Высшая лига
+                    <span class="legend-bar legend-bar--promo"></span>1–2: Выход в Высшую лигу
                   </span>
                   <span class="legend-item">
-                    <span class="legend-bar legend-bar--playoff"></span>3: Стыковые
+                    <span class="legend-bar legend-bar--playoff"></span>3: Стыковые матчи
                   </span>
                   <span class="legend-item">
                     <span class="legend-bar legend-bar--releg"></span>17–18: Вторая лига
                   </span>
                 </div>
-                <div class="grounding-sources" id="homeGroundingSources">
-                  <span>Источник: Google Search · АБФФ</span>
-                </div>
               </div>
             </div>
 
-            <aside class="recent-panel reveal-card" aria-label="Последние 5 матчей ФК Молодечно">
+            <div class="recent-panel recent-panel--wide reveal-card" aria-label="Последние 5 матчей ФК Молодечно">
               <div class="recent-panel-head">
                 <div>
                   <div class="recent-panel-kicker">ФК «Молодечно» · Текущая форма</div>
-                  <h3 class="recent-panel-title">Последние 5 матчей</h3>
+                  <h3 class="recent-panel-title">Последние 5 матчей клуба</h3>
                 </div>
-                <span class="recent-summary-pill" id="recentFormSummary">3 В · 0 Н · 2 П</span>
-              </div>
-              <div class="recent-matches-list" id="homeRecentMatches"></div>
-              <div class="recent-panel-foot">
-                <span class="portal-card-stat" id="recentRoundCaption">Первая лига Беларуси</span>
-                <a href="#/matches" data-route="matches" class="portal-card-cta">
-                  Весь матч-центр →
-                </a>
-              </div>
-            </aside>
-          </div>
-        </div>
-      </section>
-
-      <!-- ================= CLUB HUB (4 TABS + FLOATING EMERALD GLASS CHART) ================= -->
-      <section class="features" id="clubHub">
-        <div class="container features-grid-wrap">
-          <div class="features-left">
-            <div class="features-top">
-              <div
-                class="tab-bar reveal"
-                data-stagger="1"
-                id="tabBar"
-                role="tablist"
-                aria-label="Разделы клуба"
-              >
-                <div class="tab-slab" id="tabSlab" aria-hidden="true"></div>
-                <div class="tab-progress-track" id="tabProgressTrack" aria-hidden="true">
-                  <div class="tab-progress-fill" id="tabProgressFill"></div>
+                <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+                  <span class="portal-card-stat" id="recentRoundCaption">MAXLINE-Первая лига Беларуси</span>
+                  <span class="recent-summary-pill" id="recentFormSummary">3 В · 0 Н · 2 П</span>
                 </div>
-                <button type="button" class="tab-btn" role="tab" aria-selected="true" data-tab="0">
-                  Сезон 2026
-                </button>
-                <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="1">
-                  Матчи
-                </button>
-                <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="2">
-                  История
-                </button>
-                <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="3">
-                  Арена
-                </button>
               </div>
-
-              <div class="tab-copy reveal" data-stagger="2" id="tabCopy">
-                <h2 class="feature-heading" id="featureHeading"></h2>
-                <p class="feature-paragraph" id="featureParagraph"></p>
-              </div>
-            </div>
-
-            <div class="feature-grid reveal" data-stagger="3" id="featureGrid"></div>
-          </div>
-
-          <div class="features-media photo-frame reveal" data-stagger="4" id="featuresMedia">
-            <img
-              class="editorial-img"
-              id="editorialImg"
-              src="/assets/aistudio/fans2_44d3e37e.jpg"
-              alt="Игроки и болельщики ФК Молодечно празднуют с кубком у трибуны под баннером Маладзечна"
-            />
-            <div class="media-scrim" aria-hidden="true"></div>
-
-            <div class="chart-frame" id="chartFrame" aria-label="Статистика ФК Молодечно">
-              <div class="chart-panel">
-                <div class="chart-plot" id="chartPlot">
-                  <div class="chart-guide" id="chartGuide" style="bottom: 50%">
-                    <span class="chart-tag" id="chartTag">Результативность</span>
-                    <span class="chart-dashed" aria-hidden="true"></span>
-                  </div>
-                </div>
-                <div class="chart-days" id="chartDays"></div>
-              </div>
+              <div class="recent-matches-grid" id="homeRecentMatches"></div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- ================= HOME PORTAL HUB (LINKS TO DEDICATED PAGES) ================= -->
-      <section class="editorial-band portal-cards-section" id="portalHub">
+      <!-- ================= HOME LATEST NEWS (3 LATEST FROM NEWS PAGE + PHOTO FRAMES) ================= -->
+      <section class="home-news-section" id="homeNews">
         <div class="container">
           <div class="band-header">
             <div>
-              <div class="band-kicker">Навигация по клубному порталу</div>
+              <div class="band-kicker">Пресс-служба ФК «Молодечно»</div>
               <h2 class="band-title">
                 <span class="mask-clip">
-                  <span class="mask-inner">Разделы ФК «Молодечно»</span>
+                  <span class="mask-inner">Последние новости</span>
+                </span>
+              </h2>
+            </div>
+            <a href="#/news" data-route="news" class="btn-outline">Все новости →</a>
+          </div>
+
+          <div class="home-news-grid" id="homeNewsGrid"></div>
+        </div>
+      </section>
+
+      <!-- ================= COMPACT ABOUT THE CLUB BLOCK ================= -->
+      <section class="club-about-section" id="clubAbout">
+        <div class="container">
+          <div class="band-header">
+            <div>
+              <div class="band-kicker">О футбольном клубе · С 1949 года</div>
+              <h2 class="band-title">
+                <span class="mask-clip">
+                  <span class="mask-inner">ФК «Молодечно» — традиции и характер</span>
                 </span>
               </h2>
             </div>
             <p class="band-sub">
-              Матч-центр и таблица Первой лиги, полная заявка команды и руководства,
-              пресс-служба с летописью и клубный магазин вынесены на отдельные страницы.
+              Бело-зелёные цвета, родной стадион «Городской» и более семи десятилетий футбольной истории города.
             </p>
           </div>
 
-          <div class="portal-cards-grid">
-            <a href="#/matches" data-route="matches" class="portal-card sweep-host reveal-card">
-              <div>
-                <div class="portal-card-kicker">Раздел 01 · Турнир</div>
-                <h3 class="portal-card-title">Матч-центр и таблица</h3>
-                <p class="portal-card-desc">
-                  Дерби с «Сморгонью», календарь матчей и полная таблица Первой лиги на 18 команд.
-                </p>
-              </div>
-              <div class="portal-card-foot">
-                <span class="portal-card-stat">54 очка · 7-е место</span>
-                <span class="portal-card-cta">Открыть →</span>
-              </div>
-            </a>
+          <div class="club-about-grid">
+            <div class="club-about-copy reveal-card">
+              <p class="club-about-lead">
+                Футбольный клуб «Молодечно» («Молодечно-2018») ведёт свою летопись с 1949 года.
+                Двукратный чемпион БССР (1963, 1991), обладатель Кубка Миллионов СССР и двукратный
+                победитель Первой лиги Беларуси (2000, 2024), клуб объединяет основную команду под
+                руководством Юрия Пунтуса и юношескую систему подготовки в первенстве АБФФ.
+              </p>
 
-            <a href="#/squad" data-route="squad" class="portal-card sweep-host reveal-card">
-              <div>
-                <div class="portal-card-kicker">Раздел 02 · Команда</div>
-                <h3 class="portal-card-title">Состав и руководство</h3>
-                <p class="portal-card-desc">
-                  Заявка из 36 футболистов по амплуа, лидеры клуба, тренерский штаб Юрия Пунтуса и руководство.
-                </p>
+              <div class="club-about-facts">
+                <div class="feature-item">
+                  <div class="feature-item-head">
+                    <span class="feature-label">Стадион «Городской»</span>
+                  </div>
+                  <p class="feature-desc">г. Молодечно, ул. Машерова, 6а · 4 560 зрителей</p>
+                </div>
+                <div class="feature-item">
+                  <div class="feature-item-head">
+                    <span class="feature-label">Клубные цвета</span>
+                  </div>
+                  <p class="feature-desc">Бело-зелёные · «Лепшы клуб лепшага горада»</p>
+                </div>
+                <div class="feature-item">
+                  <div class="feature-item-head">
+                    <span class="feature-label">Руководство и штаб</span>
+                  </div>
+                  <p class="feature-desc">Гл. тренер Юрий Пунтус · Директор Виталий Пачковский</p>
+                </div>
+                <div class="feature-item">
+                  <div class="feature-item-head">
+                    <span class="feature-label">Клубная школа</span>
+                  </div>
+                  <p class="feature-desc">Юношеская лига АБФФ и воспитание местных талантов</p>
+                </div>
               </div>
-              <div class="portal-card-foot">
-                <span class="portal-card-stat">36 игроков · 5 в штабе</span>
-                <span class="portal-card-cta">Открыть →</span>
-              </div>
-            </a>
 
-            <a href="#/news" data-route="news" class="portal-card sweep-host reveal-card">
-              <div>
-                <div class="portal-card-kicker">Раздел 03 · Медиа</div>
-                <h3 class="portal-card-title">Новости и летопись</h3>
-                <p class="portal-card-desc">
-                  Официальные репортажи пресс-службы клуба и хронология истории с 1949 по 2026 год.
-                </p>
+              <div class="club-about-actions">
+                <a href="#/squad" data-route="squad" class="btn-primary">Состав и штаб →</a>
+                <a href="#/shop" data-route="shop" class="btn-outline">Клубный магазин</a>
               </div>
-              <div class="portal-card-foot">
-                <span class="portal-card-stat">6 материалов · 77 лет</span>
-                <span class="portal-card-cta">Открыть →</span>
-              </div>
-            </a>
+            </div>
 
-            <a href="#/shop" data-route="shop" class="portal-card sweep-host reveal-card">
-              <div>
-                <div class="portal-card-kicker">Раздел 04 · Атрибутика</div>
-                <h3 class="portal-card-title">Клубный магазин</h3>
-                <p class="portal-card-desc">
-                  Игровые комплекты 2026 года, онлайн-бронирование размеров и выдача на стадионе «Городской».
-                </p>
+            <div class="club-about-media photo-frame reveal-card" data-parallax-card>
+              <img
+                src="/assets/aistudio/station_fcbf81ea.jpg"
+                alt="Стадион Городской в Молодечно — вид с высоты птичьего полёта"
+              />
+              <div class="news-photo-glare" aria-hidden="true"></div>
+              <div class="club-about-caption">
+                <div class="club-about-caption-kicker">Молодечно · Est. 1949</div>
+                <div class="club-about-caption-text">Бело-зелёный дом на ул. Машерова, 6а</div>
               </div>
-              <div class="portal-card-foot">
-                <span class="portal-card-stat">Коллекция 2026</span>
-                <span class="portal-card-cta">Открыть →</span>
-              </div>
-            </a>
+            </div>
           </div>
         </div>
       </section>
@@ -7395,118 +8846,6 @@
       </section>
       </div>
 
-      <!-- ==================== PAGE: MATCH CENTER ==================== -->
-      <div class="page-view page-view--sub" data-page="matches">
-        <div class="subpage-bar">
-          <div class="container subpage-bar-inner">
-            <div class="subpage-crumb">
-              <a href="#/" data-route="home" class="subpage-back">← На главную</a>
-              <span class="subpage-sep" aria-hidden="true">/</span>
-              <span class="subpage-current">Матч-центр и турнирная таблица</span>
-            </div>
-            <span class="subpage-meta">MAXLINE-Первая лига · Сезон 2026 · 34 тура</span>
-          </div>
-        </div>
-
-      <!-- ================= MATCH CENTER & STANDINGS ================= -->
-      <section class="editorial-band" id="matchCenter">
-        <div class="container">
-          <div class="band-header">
-            <div>
-              <div class="band-kicker">MAXLINE-Первая лига · Сезон 2026</div>
-              <h2 class="band-title">
-                <span class="mask-clip">
-                  <span class="mask-inner">Матч-центр и турнирная таблица</span>
-                </span>
-              </h2>
-            </div>
-            <p class="band-sub">
-              Итоги 34 туров сезона-2026: ФК «Молодечно» под руководством Юрия Пунтуса
-              набрал 54 очка (17 побед, мячи 59–55) и занял 7-е место в Первой лиге.
-            </p>
-          </div>
-
-          <div class="match-layout">
-            <div>
-              <div class="featured-match sweep-host reveal-card">
-                <div class="match-meta-top">
-                  <span>Первая лига · Ключевой матч ноября</span>
-                  <span class="tabular">08.11.2026 · 14:00</span>
-                </div>
-                <div class="match-scoreboard">
-                  <div class="match-team match-team--molodechno">ФК «Молодечно»</div>
-                  <div class="match-score">2 : 1</div>
-                  <div class="match-team match-team--right">ФК «Сморгонь»</div>
-                </div>
-                <p class="match-summary">
-                  Уверенная победа бело-зелёных в принципиальном соседском дерби! Команда
-                  Юрия Пунтуса закрепилась в верхней половине таблицы и завершила сезон
-                  с 54 очками и 59 забитыми мячами.
-                </p>
-                <div class="match-venue">Стадион «Городской», г. Молодечно, ул. Машерова, 6а</div>
-              </div>
-
-              <div class="fixtures-list" id="fixturesList"></div>
-            </div>
-
-            <div class="standings-wrap reveal-card">
-              <div class="standings-head">
-                <span class="standings-title">Турнирная таблица · 18 команд</span>
-                <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                  <button type="button" class="btn-outline" id="mcRefreshStandingsBtn">
-                    Обновить
-                  </button>
-                  <button type="button" class="btn-outline" id="toggleTableBtn">
-                    Показать всю таблицу (18)
-                  </button>
-                </div>
-              </div>
-              <div class="standings-scroll">
-                <table class="standings-table">
-                  <thead>
-                    <tr>
-                      <th>#</th>
-                      <th>Команда</th>
-                      <th class="num">И</th>
-                      <th class="num">В</th>
-                      <th class="num">Н</th>
-                      <th class="num">П</th>
-                      <th class="num form-col-hide-xs">Мячи</th>
-                      <th class="num">РМ</th>
-                      <th class="num">О</th>
-                      <th class="num">Последние 5</th>
-                    </tr>
-                  </thead>
-                  <tbody id="standingsBody"></tbody>
-                </table>
-              </div>
-              <div class="standings-legend">
-                <div class="legend-items">
-                  <span class="legend-item">
-                    <span class="legend-bar legend-bar--promo"></span>1–2: Выход в Высшую лигу
-                  </span>
-                  <span class="legend-item">
-                    <span class="legend-bar legend-bar--playoff"></span>3: Стыковые матчи
-                  </span>
-                  <span class="legend-item">
-                    <span class="legend-bar legend-bar--releg"></span>17–18: Вторая лига
-                  </span>
-                </div>
-                <a
-                  href="https://abff.by/youth_league/team/43"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="footer-link"
-                >
-                  Профиль на АБФФ →
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-      </div>
-
       <!-- ==================== PAGE: SQUAD & MANAGEMENT ==================== -->
       <div class="page-view page-view--sub" data-page="squad">
         <div class="subpage-bar">
@@ -7520,12 +8859,12 @@
           </div>
         </div>
 
-      <!-- ================= SQUAD & COACHING STAFF ================= -->
+      <!-- ================= SQUAD & COACHING STAFF (3D DRAGGABLE PLAYER DECK) ================= -->
       <section class="editorial-band" id="squadSection">
         <div class="container">
           <div class="band-header">
             <div>
-              <div class="band-kicker">Заявка АБФФ и основной состав</div>
+              <div class="band-kicker">Интерактивная заявка · Перетаскивайте карточку</div>
               <h2 class="band-title">
                 <span class="mask-clip">
                   <span class="mask-inner">Состав команды и тренерский штаб</span>
@@ -7533,62 +8872,89 @@
               </h2>
             </div>
             <p class="band-sub">
-              36 игроков заявки ФК «Молодечно» (по данным АБФФ и клубного ростера) и
-              руководящий штаб во главе с главным тренером Юрием Пунтусом и директором
-              Виталием Пачковским.
+              36 игроков заявки ФК «Молодечно» и руководящий штаб. Перетащите карточку игрока
+              влево или вправо, нажмите на соседнюю карту или выберите фамилию на шкале ниже.
             </p>
           </div>
 
-          <div class="filter-bar" id="squadFilters" role="tablist" aria-label="Фильтр состава">
-            <button type="button" class="filter-btn is-active" data-role="all">Все (36)</button>
-            <button type="button" class="filter-btn" data-role="Вратарь">Вратари (5)</button>
-            <button type="button" class="filter-btn" data-role="Защитник">Защитники (10)</button>
-            <button type="button" class="filter-btn" data-role="Полузащитник">Полузащитники (17)</button>
-            <button type="button" class="filter-btn" data-role="Нападающий">Нападающие (4)</button>
-            <button type="button" class="filter-btn" data-role="coaches">Штаб и руководство (5)</button>
+          <div class="squad-toolbar">
+            <div class="filter-bar" id="squadFilters" role="tablist" aria-label="Фильтр состава">
+              <button type="button" class="filter-btn is-active" data-role="all">Все (36)</button>
+              <button type="button" class="filter-btn" data-role="Вратарь">Вратари (5)</button>
+              <button type="button" class="filter-btn" data-role="Защитник">Защитники (10)</button>
+              <button type="button" class="filter-btn" data-role="Полузащитник">Полузащитники (17)</button>
+              <button type="button" class="filter-btn" data-role="Нападающий">Нападающие (4)</button>
+              <button type="button" class="filter-btn" data-role="coaches">Штаб и руководство (5)</button>
+            </div>
+
+            <div class="carousel-controls-bar">
+              <div class="carousel-counter" aria-live="polite">
+                <span id="squadCurrNum">01</span><span class="carousel-counter-sep">/</span><span id="squadTotalNum">36</span>
+              </div>
+              <button type="button" class="btn-outline" id="squadAutoplayBtn" aria-pressed="false">
+                Автолистание: Выкл
+              </button>
+              <div class="carousel-arrows">
+                <button type="button" class="btn-circle" id="squadPrevBtn" aria-label="Предыдущий игрок">←</button>
+                <button type="button" class="btn-circle" id="squadNextBtn" aria-label="Следующий игрок">→</button>
+              </div>
+            </div>
           </div>
 
-          <div class="spotlight-players" id="spotlightPlayers">
-            <article class="spotlight-card sweep-host reveal-card" data-parallax-card>
-              <div class="spotlight-photo spotlight-photo--captain photo-frame">
-                <img
-                  src="/assets/aistudio/fans_76a01086.jpg"
-                  alt="Капитан ФК Молодечно Сергей Усеня №27 в бело-зелёной форме перед трибунами"
-                />
-              </div>
-              <div class="spotlight-info">
-                <div>
-                  <div class="spotlight-num">№ 27 · Капитан</div>
-                  <h3 class="spotlight-name">Усеня Сергей</h3>
-                  <div class="spotlight-meta">Защитник · Беларусь · ФК «Молодечно-2018»</div>
-                </div>
-                <div class="dossier-strip">
-                  Капитан бело-зелёных · Лидер обороны и главный проводник характера команды на поле
-                </div>
-              </div>
-            </article>
-
-            <article class="spotlight-card sweep-host reveal-card" data-parallax-card>
-              <div class="spotlight-photo spotlight-photo--trophy photo-frame">
-                <img
-                  src="/assets/aistudio/fans2_44d3e37e.jpg"
-                  alt="ФК Молодечно празднует с кубком Первой лиги у фанатского сектора"
-                />
-              </div>
-              <div class="spotlight-info">
-                <div>
-                  <div class="spotlight-num">№ 14 · Основа</div>
-                  <h3 class="spotlight-name">Коваль Илья</h3>
-                  <div class="spotlight-meta">Защитник · Беларусь · Заявка АБФФ</div>
-                </div>
-                <div class="dossier-strip">
-                  Ключевой защитник обоймы · Опасен при стандартах и подключениях к атаке на «Городском»
-                </div>
-              </div>
-            </article>
+          <div class="carousel-progress-shell">
+            <div class="carousel-progress-track">
+              <div class="carousel-progress-fill" id="squadProgressFill"></div>
+            </div>
+            <div class="carousel-dots" id="squadDots" role="tablist" aria-label="Список игроков"></div>
           </div>
 
-          <div class="roster-grid" id="rosterGrid"></div>
+          <div class="player-showcase-grid">
+            <div class="player-viewport" id="playerViewport" aria-label="Интерактивная карточка игрока — перетащите влево или вправо">
+              <button type="button" class="player-deck-ghost is-prev" id="ghostPrev" aria-label="Открыть предыдущего игрока">
+                <span class="ghost-num" id="ghostPrevNum">№ 99</span>
+                <span class="ghost-name" id="ghostPrevName">Предыдущий</span>
+              </button>
+              <button type="button" class="player-deck-ghost is-next" id="ghostNext" aria-label="Открыть следующего игрока">
+                <span class="ghost-num" id="ghostNextNum">№ 12</span>
+                <span class="ghost-name" id="ghostNextName">Следующий</span>
+              </button>
+
+              <article class="player-card-3d" id="playerCard3d">
+                <div class="player-card-sheen" aria-hidden="true"></div>
+                <div class="player-plate" id="playerPlate">
+                  <div class="plate-photo-frame" id="playerPhotoFrame"></div>
+                </div>
+                <div class="player-card-footer">
+                  <span class="drag-hint">← Перетащите карточку для смены игрока →</span>
+                  <span class="dot-num" id="playerCardRoleTag">ОСНОВА</span>
+                </div>
+              </article>
+            </div>
+
+            <div class="player-dossier" id="playerDossier">
+              <div class="dossier-head">
+                <div class="dossier-number" id="dossierNumber">№ 27</div>
+                <div>
+                  <div class="dossier-role" id="dossierRole">Защитник · Капитан</div>
+                  <h3 class="dossier-name" id="dossierName">Усеня Сергей</h3>
+                </div>
+              </div>
+
+              <div class="dossier-bio-box" id="dossierBio"></div>
+
+              <div class="dossier-cards" id="dossierCards"></div>
+
+              <div class="dossier-actions">
+                <button type="button" class="btn-outline" id="dossierPrevBtn">← Предыдущий</button>
+                <button type="button" class="btn-primary" id="dossierNextBtn">Следующий игрок →</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="coaching-staff-block">
+            <h3 class="coaching-staff-title">Тренерский штаб и руководство клуба</h3>
+            <div class="coaching-staff-grid" id="coachingStaffGrid"></div>
+          </div>
         </div>
       </section>
       </div>
@@ -7656,8 +9022,8 @@
               </h2>
             </div>
             <p class="band-sub">
-              Игровые комплекты ФК «Молодечно» коллекции 2026 года доступны к
-              бронированию онлайн и в дни домашних матчей на стадионе «Городской».
+              Официальная коллекция игровой формы и клубной атрибутики ФК «Молодечно» сезона 2026 года —
+              витрина бело-зелёных комплектов.
             </p>
           </div>
 
@@ -7668,7 +9034,7 @@
               <strong>Домашняя арена:</strong> г. Молодечно, ул. Машерова, 6а · Стадион «Городской»
             </span>
             <span>
-              <strong>Выдача заказов:</strong> Пн–Пт 09:00–17:30 в офисе клуба · За 1,5 часа до матча на арене
+              <strong>Коллекция 2026:</strong> Официальные бело-зелёные комплекты ФК «Молодечно»
             </span>
             <span>
               <strong>Клубная база:</strong> г. Молодечно · Директор клуба: Виталий Пачковский
@@ -7690,53 +9056,22 @@
             />
             <span>© 1949–2026 ФК «Молодечно» (Молодечно-2018)</span>
           </span>
-          <div class="footer-links">
-            <a href="#/" data-route="home" class="footer-link is-active" aria-current="page">
-              Главная
-            </a>
-            <span aria-hidden="true">·</span>
-            <a href="#/matches" data-route="matches" class="footer-link">Матч-центр</a>
-            <span aria-hidden="true">·</span>
-            <a href="#/squad" data-route="squad" class="footer-link">Состав</a>
-            <span aria-hidden="true">·</span>
-            <a href="#/news" data-route="news" class="footer-link">Новости</a>
-            <span aria-hidden="true">·</span>
-            <a href="#/shop" data-route="shop" class="footer-link">Магазин</a>
-            <span aria-hidden="true">|</span>
-            <a
-              href="https://abff.by/youth_league/team/43"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="footer-link"
-            >
-              АБФФ
-            </a>
-            <span aria-hidden="true">·</span>
-            <a
-              href="https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%BB%D0%BE%D0%B4%D0%B5%D1%87%D0%BD%D0%BE-2018"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="footer-link"
-            >
-              Википедия
-            </a>
-            <span aria-hidden="true">·</span>
+          <div class="footer-links" aria-label="Социальные сети клуба">
             <a
               href="https://vk.com/fcmolodechno"
               target="_blank"
               rel="noopener noreferrer"
-              class="footer-link"
+              class="footer-social-link"
             >
-              ВКонтакте
+              ВКонтакте ↗
             </a>
-            <span aria-hidden="true">·</span>
             <a
               href="https://t.me/fcmolodechno"
               target="_blank"
               rel="noopener noreferrer"
-              class="footer-link"
+              class="footer-social-link"
             >
-              Telegram
+              Telegram ↗
             </a>
           </div>
         </div>
@@ -8594,7 +9929,7 @@
         function bindPhotoGlareAndParallax() {
           if (REDUCED_MOTION) return;
           const GLARE_SELECTOR =
-            '.photo-frame, [data-parallax-card], .highlight-card, .feature-item, .portal-card, .featured-match, .standings-wrap, .fixture-row, .recent-match-card, .spotlight-card, .roster-card, .news-card, .era-card, .kit-card';
+            '.photo-frame, [data-parallax-card], .highlight-card, .feature-item, .standings-wrap, .recent-match-card, .news-card, .era-card, .kit-card, .staff-card, .dossier-card, .player-card-3d, .club-about-media';
           document.addEventListener(
             'pointermove',
             (e) => {
@@ -8634,270 +9969,14 @@
            ========================================================= */
         const logoTrack = document.getElementById('logoTrack');
         const baseLogoSet = logoTrack.firstElementChild;
-        for (let i = 0; i < 2; i++) {
+        for (let i = 0; i < 3; i++) {
           const clone = baseLogoSet.cloneNode(true);
           clone.setAttribute('aria-hidden', 'true');
           logoTrack.appendChild(clone);
         }
 
         /* =========================================================
-           5. CLUB HUB TABS + FLOATING OBSIDIAN GLASS CHART
-           ========================================================= */
-        const ICONS = {
-          trophy: '<path d="M6 4H14V8.5C14 10.7 12.2 12.5 10 12.5C7.8 12.5 6 10.7 6 8.5V4Z" /><path d="M10 12.5V16" /><path d="M7 16H13" /><path d="M6 5.5H3.5V7.5C3.5 8.8 4.6 9.8 6 9.8" /><path d="M14 5.5H16.5V7.5C16.5 8.8 15.4 9.8 14 9.8" />',
-          goal: '<circle cx="10" cy="10" r="6.8" /><polygon points="10,6.6 12.8,8.7 11.7,12 8.3,12 7.2,8.7" />',
-          coach: '<circle cx="10" cy="6.8" r="2.8" /><path d="M4.5 16C4.9 13 7 11.5 10 11.5C13 11.5 15.1 13 15.5 16" />',
-          stadium: '<rect x="3" y="6.5" width="14" height="8" /><path d="M10 6.5V14.5" /><circle cx="10" cy="10.5" r="2" />',
-          calendar: '<rect x="3" y="4.5" width="14" height="12" /><path d="M3 8.5H17" /><path d="M7 3V6" /><path d="M13 3V6" />',
-          star: '<path d="M10 3L12.1 7.3L16.8 8L13.4 11.3L14.2 16L10 13.7L5.8 16L6.6 11.3L3.2 8L7.9 7.3L10 3Z" />',
-        };
-
-        const HUB_TABS = [
-          {
-            heading: 'Сезон 2026: уверенный ход с Юрием Пунтусом',
-            paragraph:
-              'По итогам 34 туров MAXLINE-Первой лиги ФК «Молодечно» набрал 54 очка (17 побед, 3 ничьи), забил 59 мячей и завершил чемпионат на 7-й строчке таблицы.',
-            items: [
-              { icon: 'coach', label: 'Юрий Пунтус', desc: 'Главный тренер с апреля 2026' },
-              { icon: 'star', label: 'Сергей Усеня (№27)', desc: 'Капитан и лидер обороны' },
-              { icon: 'goal', label: '59 забитых мячей', desc: 'Атакующий стиль в 34 турах' },
-              { icon: 'trophy', label: '17 побед в сезоне', desc: '54 очка и 7-е место в лиге' },
-            ],
-            tag: 'Очки по месяцам',
-            labels: ['Апр', 'Май', 'Июн', 'Июл', 'Авг', 'Сен', 'Окт'],
-            bars: [58, 72, 64, 80, 76, 94, 88],
-            highlight: 5,
-            guide: 62,
-          },
-          {
-            heading: 'Яркие матчи от старта до ноября',
-            paragraph:
-              'Команда открыла чемпионат выездной победой в Пинске над «Волной» (1:0), провела серию результативных игр и обыграла «Сморгонь» (2:1) в ноябрьском дерби.',
-            items: [
-              { icon: 'trophy', label: 'Волна-Пинск 0 : 1 Молодечно', desc: '1-й тур · Победный старт' },
-              { icon: 'trophy', label: 'Молодечно 2 : 1 Сморгонь', desc: 'Ноябрь 2026 · Победа в дерби' },
-              { icon: 'calendar', label: 'Молодечно 2 : 3 Бумпром', desc: '15.11.2026 · Закрытие сезона' },
-              { icon: 'star', label: 'Юношеская лига АБФФ', desc: 'Резерв и воспитанники клуба' },
-            ],
-            tag: 'Голы за отрезок',
-            labels: ['1–5', '6–10', '11–15', '16–20', '21–25', '26–30', '31–34'],
-            bars: [46, 68, 74, 62, 86, 96, 70],
-            highlight: 5,
-            guide: 58,
-          },
-          {
-            heading: 'Славная летопись с 1949 года',
-            paragraph:
-              'Основанный в 1949 году как «Динамо», клуб дважды становился чемпионом БССР (1963, 1991), брал Кубок Миллионов СССР и выиграл Первую лигу в 2000 и 2024 годах.',
-            items: [
-              { icon: 'star', label: '1949 · Основание клуба', desc: 'Бронза чемпионата БССР в дебюте' },
-              { icon: 'trophy', label: '1963 · Чемпион БССР', desc: 'Первый титул под именем «Спартак»' },
-              { icon: 'trophy', label: '1991 · Золотой требл', desc: 'Чемпион, Кубок БССР и Кубок Миллионов' },
-              { icon: 'trophy', label: '2024 · Золото Д2', desc: 'Возвращение в Высшую лигу спустя 22 года' },
-            ],
-            tag: 'Вехи клуба',
-            labels: ['1949', '1963', '1991', '1995', '2000', '2024', '2026'],
-            bars: [54, 82, 100, 88, 80, 96, 72],
-            highlight: 2,
-            guide: 65,
-          },
-          {
-            heading: 'Стадион «Городской» и клубная школа',
-            paragraph:
-              'Домашняя арена на ул. Машерова, 6а вмещает 4 560 зрителей и располагает клубной базой. В структуре клуба работают юношеские команды в первенстве АБФФ.',
-            items: [
-              { icon: 'stadium', label: 'Стадион «Городской»', desc: 'ул. Машерова, 6а · 4 560 мест' },
-              { icon: 'coach', label: 'Виталий Пачковский', desc: 'Директор футбольного клуба' },
-              { icon: 'star', label: 'Юношеская лига АБФФ', desc: 'Команда №43 в реестре АБФФ' },
-              { icon: 'trophy', label: 'Бело-зелёные трибуны', desc: '«Лепшы клуб лепшага горада»' },
-            ],
-            tag: 'Поддержка трибун',
-            labels: ['Апр', 'Май', 'Июн', 'Июл', 'Авг', 'Окт', 'Ноя'],
-            bars: [60, 74, 82, 78, 86, 92, 98],
-            highlight: 6,
-            guide: 66,
-          },
-        ];
-
-        const tabBar = document.getElementById('tabBar');
-        const tabBtns = Array.from(tabBar.querySelectorAll('.tab-btn'));
-        const tabSlab = document.getElementById('tabSlab');
-        const tabProgressTrack = document.getElementById('tabProgressTrack');
-        const tabProgressFill = document.getElementById('tabProgressFill');
-        const tabCopy = document.getElementById('tabCopy');
-        const featureHeading = document.getElementById('featureHeading');
-        const featureParagraph = document.getElementById('featureParagraph');
-        const featureGrid = document.getElementById('featureGrid');
-        const chartPlot = document.getElementById('chartPlot');
-        const chartGuide = document.getElementById('chartGuide');
-        const chartTag = document.getElementById('chartTag');
-        const chartDays = document.getElementById('chartDays');
-
-        const barEls = [];
-        const dayEls = [];
-        for (let i = 0; i < 7; i++) {
-          const wrap = document.createElement('div');
-          wrap.className = 'chart-bar-wrap';
-          const bar = document.createElement('div');
-          bar.className = 'chart-bar';
-          bar.style.setProperty('--i', String(i));
-          bar.innerHTML =
-            '<span class="bar-dot" aria-hidden="true"></span><span class="bar-dash" aria-hidden="true"></span>';
-          wrap.appendChild(bar);
-          chartPlot.appendChild(wrap);
-          barEls.push(bar);
-
-          const d = document.createElement('span');
-          d.className = 'chart-day';
-          chartDays.appendChild(d);
-          dayEls.push(d);
-        }
-
-        function renderHubItems(items) {
-          featureGrid.innerHTML = items
-            .map(
-              (item) => `
-              <div class="feature-item sweep-host">
-                <div class="feature-item-head">
-                  <svg class="feature-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true">
-                    ${ICONS[item.icon] || ICONS.star}
-                  </svg>
-                  <span class="feature-label">${item.label}</span>
-                </div>
-                <p class="feature-desc">${item.desc}</p>
-              </div>
-            `
-            )
-            .join('');
-        }
-
-        function updateChart(tab) {
-          chartTag.textContent = tab.tag;
-          chartGuide.style.bottom = `${tab.guide}%`;
-          tab.bars.forEach((h, i) => {
-            barEls[i].style.setProperty('--h', `${h}%`);
-            barEls[i].classList.toggle('is-highlight', i === tab.highlight);
-            dayEls[i].textContent = tab.labels[i];
-            dayEls[i].classList.toggle('is-highlight', i === tab.highlight);
-          });
-        }
-
-        let activeTab = 0;
-        let swapTimer = 0;
-
-        function setTab(index, animateCopy = true) {
-          activeTab = index;
-          const tab = HUB_TABS[index];
-
-          tabBtns.forEach((btn, i) =>
-            btn.setAttribute('aria-selected', i === index ? 'true' : 'false')
-          );
-          tabSlab.style.transform = `translateX(${index * 100}%)`;
-          tabProgressTrack.style.transform = `translateX(${index * 100}%)`;
-          updateChart(tab);
-
-          if (!animateCopy || REDUCED_MOTION) {
-            featureHeading.textContent = tab.heading;
-            featureParagraph.textContent = tab.paragraph;
-            renderHubItems(tab.items);
-            return;
-          }
-
-          clearTimeout(swapTimer);
-          tabCopy.classList.add('is-swapping');
-          featureGrid.classList.add('is-swapping');
-
-          swapTimer = window.setTimeout(() => {
-            featureHeading.textContent = tab.heading;
-            featureParagraph.textContent = tab.paragraph;
-            renderHubItems(tab.items);
-            requestAnimationFrame(() => {
-              tabCopy.classList.remove('is-swapping');
-              featureGrid.classList.remove('is-swapping');
-            });
-          }, 210);
-        }
-
-        setTab(0, false);
-
-        const TAB_DURATION = 4200;
-        let autoEnabled = !REDUCED_MOTION;
-        let isHovered = false;
-        let hubInView = false;
-        let elapsed = 0;
-        let lastTick = performance.now();
-
-        function stopAutoAdvance() {
-          autoEnabled = false;
-          tabBar.classList.add('manual');
-          tabProgressFill.style.transform = 'scaleX(0)';
-        }
-
-        tabBtns.forEach((btn, idx) => {
-          btn.addEventListener('click', () => {
-            stopAutoAdvance();
-            if (idx !== activeTab) setTab(idx, true);
-          });
-        });
-        tabBar.addEventListener('mouseenter', () => (isHovered = true));
-        tabBar.addEventListener('mouseleave', () => {
-          isHovered = false;
-          lastTick = performance.now();
-        });
-
-        function tickAutoTabs(now) {
-          if (!autoEnabled) return;
-          const dt = Math.min(100, now - lastTick);
-          lastTick = now;
-          if (hubInView && !isHovered) {
-            elapsed += dt;
-            if (elapsed >= TAB_DURATION) {
-              elapsed = 0;
-              setTab((activeTab + 1) % HUB_TABS.length, true);
-            }
-            tabProgressFill.style.transform = `scaleX(${Math.min(1, elapsed / TAB_DURATION)})`;
-          }
-          requestAnimationFrame(tickAutoTabs);
-        }
-        if (autoEnabled) requestAnimationFrame(tickAutoTabs);
-        else tabBar.classList.add('manual');
-
-        // 3D pointer parallax on editorial photo & floating emerald glass chart card
-        const featuresMedia = document.getElementById('featuresMedia');
-        const editorialImg = document.getElementById('editorialImg');
-        const chartFrame = document.getElementById('chartFrame');
-        if (!REDUCED_MOTION) {
-          let targetDx = 0,
-            targetDy = 0,
-            currDx = 0,
-            currDy = 0,
-            mediaRaf = 0;
-
-          function animateMedia() {
-            currDx += (targetDx - currDx) * 0.1;
-            currDy += (targetDy - currDy) * 0.1;
-            editorialImg.style.transform = `scale(1.04) translate3d(${(-currDx * 11).toFixed(2)}px, ${(-currDy * 11).toFixed(2)}px, 0)`;
-            chartFrame.style.transform = `translate3d(${(currDx * 14).toFixed(2)}px, ${(currDy * 14).toFixed(2)}px, 0) rotateY(${(currDx * 5.5).toFixed(2)}deg) rotateX(${(-currDy * 5.5).toFixed(2)}deg)`;
-            if (Math.abs(targetDx - currDx) > 0.002 || Math.abs(targetDy - currDy) > 0.002) {
-              mediaRaf = requestAnimationFrame(animateMedia);
-            } else mediaRaf = 0;
-          }
-
-          featuresMedia.addEventListener('pointermove', (e) => {
-            const rect = featuresMedia.getBoundingClientRect();
-            targetDx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
-            targetDy = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
-            if (!mediaRaf) mediaRaf = requestAnimationFrame(animateMedia);
-          });
-          featuresMedia.addEventListener('pointerleave', () => {
-            targetDx = 0;
-            targetDy = 0;
-            if (!mediaRaf) mediaRaf = requestAnimationFrame(animateMedia);
-          });
-        }
-
-        /* =========================================================
-           6. MATCH CENTER & LIVE GOOGLE-SYNCED FIRST LEAGUE STANDINGS
+           5. MATCH CENTER & LIVE GOOGLE-SYNCED FIRST LEAGUE STANDINGS
            ========================================================= */
         function escapeHtml(value) {
           return String(value ?? '')
@@ -8967,33 +10046,6 @@
           { date: '25.10.2026', round: '30-й тур', opponent: 'Динамо-Минск-2', isHome: false, score: '1 : 0', result: 'L', venue: 'Минск', note: 'Упорная выездная встреча в столице' },
         ];
 
-        const FIXTURES = [
-          { round: '34-й тур', date: '22.11.2026', home: 'Сморгонь', away: 'Молодечно', score: '1 : 2', win: true, note: 'Принципиальная победа в соседском дерби' },
-          { round: '33-й тур', date: '15.11.2026', home: 'Молодечно', away: 'Бумпром', score: '2 : 3', win: false, note: 'Результативная домашняя игра на «Городском»' },
-          { round: '32-й тур', date: '08.11.2026', home: 'Минск-2', away: 'Молодечно', score: '0 : 2', win: true, note: 'Три очка и сухая победа на выезде' },
-          { round: '31-й тур', date: '01.11.2026', home: 'Молодечно', away: 'Осиповичи', score: '5 : 0', win: true, note: 'Крупная домашняя победа бело-зелёных' },
-          { round: '30-й тур', date: '25.10.2026', home: 'Динамо-Минск-2', away: 'Молодечно', score: '1 : 0', win: false, note: 'Выездной матч в концовке чемпионата' },
-          { round: '1-й тур', date: '04.04.2026', home: 'Волна-Пинск', away: 'Молодечно', score: '0 : 1', win: true, note: 'Победный старт сезона-2026 в Пинске' },
-        ];
-
-        function renderFixturesList() {
-          const list = document.getElementById('fixturesList');
-          if (!list) return;
-          list.innerHTML = FIXTURES.map(
-            (f) => `
-            <div class="fixture-row">
-              <div class="fixture-date">${escapeHtml(f.date)}<br />${escapeHtml(f.round)}</div>
-              <div>
-                <div class="fixture-teams">${escapeHtml(f.home)} — ${escapeHtml(f.away)}</div>
-                <div class="fixture-note">${escapeHtml(f.note)}</div>
-              </div>
-              <div class="fixture-score ${f.win ? 'fixture-score--win' : ''}">${escapeHtml(f.score)}</div>
-            </div>
-          `
-          ).join('');
-        }
-        renderFixturesList();
-
         function crestMarkup(id) {
           if (id === 'molodechno') {
             return '<img src="/assets/aistudio/logo_9aabb06e.png" alt="ФК Молодечно" class="club-crest-mini" />';
@@ -9046,11 +10098,9 @@
             .join('');
         }
 
-        const standingsBody = document.getElementById('standingsBody');
-        const toggleTableBtn = document.getElementById('toggleTableBtn');
         const homeStandingsBody = document.getElementById('homeStandingsBody');
-        const homeToggleTableBtn = document.getElementById('homeToggleTableBtn');
         const homeTableTitle = document.getElementById('homeTableTitle');
+        const homeRoundBadge = document.getElementById('homeRoundBadge');
         const homeRecentMatchesEl = document.getElementById('homeRecentMatches');
         const recentFormSummaryEl = document.getElementById('recentFormSummary');
         const syncStatusTextEl = document.getElementById('syncStatusText');
@@ -9058,49 +10108,14 @@
         const homeStandingsSeasonEl = document.getElementById('homeStandingsSeason');
         const recentRoundCaptionEl = document.getElementById('recentRoundCaption');
         const homeRefreshBtn = document.getElementById('homeRefreshStandingsBtn');
-        const mcRefreshBtn = document.getElementById('mcRefreshStandingsBtn');
-
-        let showFullTable = false;
-        let showFullHomeTable = false;
-
-        function getCompactRows(list) {
-          if (list.length <= 10) return list;
-          const mIdx = list.findIndex((r) => r.isMolodechno);
-          const picked = new Map();
-          list.slice(0, 4).forEach((r) => picked.set(r.pos, r));
-          if (mIdx >= 0) {
-            const from = Math.max(0, mIdx - 1);
-            const to = Math.min(list.length, mIdx + 3);
-            list.slice(from, to).forEach((r) => picked.set(r.pos, r));
-          } else {
-            list.slice(4, 9).forEach((r) => picked.set(r.pos, r));
-          }
-          picked.set(list[list.length - 1].pos, list[list.length - 1]);
-          return Array.from(picked.values()).sort((a, b) => a.pos - b.pos);
-        }
 
         function renderStandings() {
           const total = STANDINGS.length;
-          if (standingsBody) {
-            const mcRows = showFullTable ? STANDINGS : getCompactRows(STANDINGS);
-            standingsBody.innerHTML = buildStandingsRowsHtml(mcRows);
-          }
-          if (toggleTableBtn) {
-            toggleTableBtn.textContent = showFullTable
-              ? 'Компактный вид'
-              : `Показать всю таблицу (${total})`;
-          }
           if (homeStandingsBody) {
-            const hRows = showFullHomeTable ? STANDINGS : getCompactRows(STANDINGS);
-            homeStandingsBody.innerHTML = buildStandingsRowsHtml(hRows);
-          }
-          if (homeToggleTableBtn) {
-            homeToggleTableBtn.textContent = showFullHomeTable
-              ? 'Компактный вид'
-              : `Показать все ${total} команд`;
+            homeStandingsBody.innerHTML = buildStandingsRowsHtml(STANDINGS);
           }
           if (homeTableTitle) {
-            homeTableTitle.textContent = `Первая лига · ${total} команд`;
+            homeTableTitle.textContent = `Полная турнирная таблица Первой лиги · Все ${total} клубов`;
           }
         }
 
@@ -9123,15 +10138,21 @@
               const awayHtml = m.isHome
                 ? escapeHtml(m.opponent)
                 : '<strong>Молодечно</strong>';
+              const venueLabel = m.venue || (m.isHome ? 'Дома · Городской' : 'Выездной матч');
               return `
                 <article class="recent-match-card" data-res="${res}">
-                  <span class="recent-match-res recent-match-res--${res}" aria-label="${res === 'W' ? 'Победа' : res === 'L' ? 'Поражение' : 'Ничья'}">${resLabel[res]}</span>
+                  <div class="recent-match-top">
+                    <span class="recent-match-res recent-match-res--${res}" aria-label="${res === 'W' ? 'Победа' : res === 'L' ? 'Поражение' : 'Ничья'}">${resLabel[res]}</span>
+                    <span class="recent-match-meta">${escapeHtml(m.date)} · ${escapeHtml(m.round)}</span>
+                  </div>
                   <div>
-                    <div class="recent-match-meta">${escapeHtml(m.date)} · ${escapeHtml(m.round)}</div>
                     <div class="recent-match-teams">${homeHtml} — ${awayHtml}</div>
                     ${m.note ? `<div class="recent-match-note">${escapeHtml(m.note)}</div>` : ''}
                   </div>
-                  <div class="recent-match-score recent-match-score--${res}">${escapeHtml(m.score)}</div>
+                  <div class="recent-match-bottom">
+                    <span class="recent-match-meta">${escapeHtml(venueLabel)}</span>
+                    <span class="recent-match-score recent-match-score--${res}">${escapeHtml(m.score)}</span>
+                  </div>
                 </article>
               `;
             })
@@ -9140,19 +10161,6 @@
           if (recentFormSummaryEl) {
             recentFormSummaryEl.textContent = `${wins} В · ${draws} Н · ${losses} П`;
           }
-        }
-
-        if (toggleTableBtn) {
-          toggleTableBtn.addEventListener('click', () => {
-            showFullTable = !showFullTable;
-            renderStandings();
-          });
-        }
-        if (homeToggleTableBtn) {
-          homeToggleTableBtn.addEventListener('click', () => {
-            showFullHomeTable = !showFullHomeTable;
-            renderStandings();
-          });
         }
 
         renderStandings();
@@ -9166,10 +10174,6 @@
           if (homeRefreshBtn) {
             homeRefreshBtn.disabled = true;
             homeRefreshBtn.textContent = 'Синхронизация…';
-          }
-          if (mcRefreshBtn) {
-            mcRefreshBtn.disabled = true;
-            mcRefreshBtn.textContent = 'Обновление…';
           }
           if (syncStatusTextEl && forceRefresh) {
             syncStatusTextEl.textContent = 'Запрашиваем актуальную таблицу Первой лиги из Google…';
@@ -9205,10 +10209,11 @@
               renderRecentMatches();
             }
             if (data.seasonLabel && homeStandingsSeasonEl) {
-              homeStandingsSeasonEl.textContent = `${data.seasonLabel} · Live Google Sync`;
+              homeStandingsSeasonEl.textContent = `Матч-центр · ${data.seasonLabel} · Live Google Sync`;
             }
-            if (data.roundLabel && recentRoundCaptionEl) {
-              recentRoundCaptionEl.textContent = data.roundLabel;
+            if (data.roundLabel) {
+              if (recentRoundCaptionEl) recentRoundCaptionEl.textContent = data.roundLabel;
+              if (homeRoundBadge) homeRoundBadge.textContent = data.roundLabel;
             }
             if (syncStatusTextEl) {
               const dt = data.lastSyncedIso ? new Date(data.lastSyncedIso) : new Date();
@@ -9232,7 +10237,7 @@
           } catch {
             if (syncStatusTextEl) {
               syncStatusTextEl.textContent =
-                'Отображается актуальная таблица сезона 2026 · Автообновление каждые 15 мин';
+                'Отображается полная таблица сезона 2026 · Автообновление каждые 15 мин';
             }
           } finally {
             standingsSyncBusy = false;
@@ -9240,18 +10245,11 @@
               homeRefreshBtn.disabled = false;
               homeRefreshBtn.textContent = 'Обновить данные';
             }
-            if (mcRefreshBtn) {
-              mcRefreshBtn.disabled = false;
-              mcRefreshBtn.textContent = 'Обновить';
-            }
           }
         }
 
         if (homeRefreshBtn) {
           homeRefreshBtn.addEventListener('click', () => void syncStandingsFromGoogle(true));
-        }
-        if (mcRefreshBtn) {
-          mcRefreshBtn.addEventListener('click', () => void syncStandingsFromGoogle(true));
         }
 
         // Initial automatic sync + periodic 15-minute live refresh
@@ -9261,18 +10259,33 @@
         }, 15 * 60 * 1000);
 
         /* =========================================================
-           7. SQUAD (36 REAL PLAYERS FROM ABFF & WIKIPEDIA) & STAFF
+           6. INTERACTIVE DRAGGABLE 3D SQUAD CAROUSEL & COACHING STAFF
            ========================================================= */
         const SQUAD = [
+          // Защитники (Капитан первым для стартовой витрины)
+          {
+            num: '27',
+            name: 'Усеня Сергей (К)',
+            role: 'Защитник',
+            meta: 'Беларусь · Капитан команды',
+            bio: 'Капитан и опытный лидер обороны ФК «Молодечно». Задаёт тон командной дисциплине на поле, руководит линией защиты и поддерживает тесную связь с бело-зелёным фан-сектором стадиона «Городской».',
+            status: 'Капитан · Основной состав',
+          },
+          {
+            num: '14',
+            name: 'Коваль Илья',
+            role: 'Защитник',
+            meta: 'Беларусь · Основной состав',
+            bio: 'Активный защитник основного состава, регулярно подключающийся к атакам по флангу и на стандартах. Один из самых заметных игроков команды в осеннем отрезке чемпионата 2026 года.',
+            status: 'Основной состав · Заявка АБФФ',
+          },
           // Вратари (5)
           { num: '01', name: 'Третяк Данила', role: 'Вратарь', meta: 'Беларусь · Заявка АБФФ' },
           { num: '12', name: 'Цыбульский Арсений', role: 'Вратарь', meta: 'Беларусь · Заявка АБФФ' },
           { num: '16', name: 'Касперович Даниил', role: 'Вратарь', meta: 'Беларусь · Заявка АБФФ' },
           { num: '31', name: 'Дива Олег', role: 'Вратарь', meta: 'Беларусь · Заявка АБФФ' },
           { num: '35', name: 'Раевский Влас', role: 'Вратарь', meta: 'Беларусь · Заявка АБФФ' },
-          // Защитники (10)
-          { num: '27', name: 'Усеня Сергей (К)', role: 'Защитник', meta: 'Беларусь · Капитан команды' },
-          { num: '14', name: 'Коваль Илья', role: 'Защитник', meta: 'Беларусь · Основной состав' },
+          // Остальные защитники (8)
           { num: '03', name: 'Жевнеров Эдуард', role: 'Защитник', meta: 'Беларусь · Заявка АБФФ' },
           { num: '04', name: 'Гружевский Денис', role: 'Защитник', meta: 'Беларусь · Заявка АБФФ' },
           { num: '05', name: 'Воронович Александр', role: 'Защитник', meta: 'Беларусь · Заявка АБФФ' },
@@ -9307,68 +10320,565 @@
         ];
 
         const COACHES = [
-          { name: 'Пунтус Юрий Иосифович', role: 'Главный тренер', meta: 'Возглавил команду в апреле 2026 года' },
-          { name: 'Пачковский Виталий', role: 'Директор клуба', meta: 'Руководство ФК «Молодечно-2018»' },
-          { name: 'Хаткевич Семён', role: 'Тренерский штаб', meta: 'Руководил командой на старте сезона-2026' },
-          { name: 'Нестеренко Роман', role: 'Тренер вратарей', meta: 'Подготовка вратарской линии клуба' },
-          { name: 'Крот Сергей', role: 'Тренер', meta: 'Работа с основой и молодёжным резервом' },
+          {
+            num: 'ГТ',
+            name: 'Пунтус Юрий Иосифович',
+            role: 'Главный тренер',
+            meta: 'Возглавил команду в апреле 2026 года',
+            bio: 'Заслуженный белорусский специалист, возглавивший ФК «Молодечно» в апреле 2026 года. Поставил команде зрелищный атакующий футбол (59 мячей в 34 турах) и привёл бело-зелёных к 7-му месту в Первой лиге.',
+            status: 'Тренерский штаб · Основа',
+            isStaff: true,
+          },
+          {
+            num: 'ДК',
+            name: 'Пачковский Виталий',
+            role: 'Директор клуба',
+            meta: 'Руководство ФК «Молодечно-2018»',
+            bio: 'Директор футбольного клуба «Молодечно-2018». Отвечает за стратегическое развитие клуба, инфраструктуру стадиона «Городской» и функционирование юношеской школы в структуре АБФФ.',
+            status: 'Руководство клуба',
+            isStaff: true,
+          },
+          {
+            num: 'ТШ',
+            name: 'Хаткевич Семён',
+            role: 'Тренерский штаб',
+            meta: 'Руководил командой на старте сезона-2026',
+            bio: 'Специалист тренерского штаба ФК «Молодечно». Руководил командой со скамейки на старте сезона-2026, включая победный выездной матч 1-го тура против пинской «Волны» (1:0).',
+            status: 'Тренерский штаб',
+            isStaff: true,
+          },
+          {
+            num: 'ТВ',
+            name: 'Нестеренко Роман',
+            role: 'Тренер вратарей',
+            meta: 'Подготовка вратарской линии клуба',
+            bio: 'Тренер вратарей основного состава ФК «Молодечно». Курирует подготовку голкиперов заявки АБФФ и интеграцию молодых вратарей из клубной системы.',
+            status: 'Тренерский штаб · Вратари',
+            isStaff: true,
+          },
+          {
+            num: 'ТР',
+            name: 'Крот Сергей',
+            role: 'Тренер',
+            meta: 'Работа с основой и молодёжным резервом',
+            bio: 'Тренер ФК «Молодечно», участвующий в ежедневном тренировочном процессе основной команды и развитии перспективных воспитанников для юношеской лиги АБФФ.',
+            status: 'Тренерский штаб · Резерв',
+            isStaff: true,
+          },
         ];
 
-        const rosterGrid = document.getElementById('rosterGrid');
-        const spotlightPlayers = document.getElementById('spotlightPlayers');
-        const squadFilterBtns = Array.from(document.querySelectorAll('#squadFilters .filter-btn'));
+        const ROLE_BIO_DEFAULTS = {
+          Вратарь:
+            'Голкипер заявки ФК «Молодечно» в структуре АБФФ. Проходит подготовку в системе клуба под руководством тренера вратарей Романа Нестеренко и защищает последний рубеж бело-зелёных.',
+          Защитник:
+            'Игрок оборонительной линии ФК «Молодечно» в официальной заявке АБФФ. Обеспечивает компактность при позиционной обороне, борьбу на втором этаже и быстрый выход из защиты в атаку.',
+          Полузащитник:
+            'Полузащитник заявки ФК «Молодечно» сезона 2026 года. Участвует в контроле темпа игры, прессинге в центральной зоне и развитии атакующих комбинаций команды Юрия Пунтуса.',
+          Нападающий:
+            'Игрок группы атаки ФК «Молодечно» в заявке АБФФ. Нацелен на завершение атак в штрафной соперника, активный прессинг и создание остроты у чужих ворот.',
+        };
 
-        function renderRoster(role) {
-          spotlightPlayers.classList.toggle('is-hidden', role !== 'all' && role !== 'Защитник');
-          if (role === 'coaches') {
-            rosterGrid.innerHTML = COACHES.map(
-              (c, idx) => `
-              <div class="roster-card sweep-host">
-                <div class="roster-top">
-                  <span class="roster-num">0${idx + 1}</span>
-                  <span class="roster-role">Штаб</span>
-                </div>
-                <div class="roster-name">${c.name}</div>
-                <div class="roster-meta">${c.role} · ${c.meta}</div>
-              </div>
-            `
-            ).join('');
-            return;
+        let setSquadCarouselActive = () => {};
+
+        function initSquadCarousel() {
+          const squadFilterBtns = Array.from(document.querySelectorAll('#squadFilters .filter-btn'));
+          const viewport = document.getElementById('playerViewport');
+          const card3d = document.getElementById('playerCard3d');
+          const playerPlate = document.getElementById('playerPlate');
+          const photoFrame = document.getElementById('playerPhotoFrame');
+          const cardRoleTag = document.getElementById('playerCardRoleTag');
+          const ghostPrev = document.getElementById('ghostPrev');
+          const ghostPrevNum = document.getElementById('ghostPrevNum');
+          const ghostPrevName = document.getElementById('ghostPrevName');
+          const ghostNext = document.getElementById('ghostNext');
+          const ghostNextNum = document.getElementById('ghostNextNum');
+          const ghostNextName = document.getElementById('ghostNextName');
+          const currNumEl = document.getElementById('squadCurrNum');
+          const totalNumEl = document.getElementById('squadTotalNum');
+          const progressFill = document.getElementById('squadProgressFill');
+          const dotsEl = document.getElementById('squadDots');
+          const dossierNumber = document.getElementById('dossierNumber');
+          const dossierRole = document.getElementById('dossierRole');
+          const dossierName = document.getElementById('dossierName');
+          const dossierBio = document.getElementById('dossierBio');
+          const dossierCards = document.getElementById('dossierCards');
+          const prevBtn = document.getElementById('squadPrevBtn');
+          const nextBtn = document.getElementById('squadNextBtn');
+          const dossierPrevBtn = document.getElementById('dossierPrevBtn');
+          const dossierNextBtn = document.getElementById('dossierNextBtn');
+          const autoplayBtn = document.getElementById('squadAutoplayBtn');
+          const staffGrid = document.getElementById('coachingStaffGrid');
+
+          if (!viewport || !card3d || !playerPlate || !photoFrame) return;
+
+          let activeRole = 'all';
+          let items = SQUAD.slice();
+          let index = 0;
+          let autoplay = false;
+          let autoplayTimer = 0;
+          let isActiveRoute = false;
+
+          // Spring drag & 3D tilt physics
+          let isDragging = false;
+          let activePointerId = null;
+          let dragStartX = 0;
+          let dragStartY = 0;
+          let dragStartTime = 0;
+          let dragDx = 0;
+          let springX = 0;
+          let targetX = 0;
+          let velX = 0;
+          let tiltX = 0;
+          let tiltY = 0;
+          let targetTiltX = 0;
+          let targetTiltY = 0;
+          let isHovering = false;
+          let rafId = 0;
+
+          function getSurname(fullName) {
+            return String(fullName || '').split(/\s+/)[0] || fullName;
           }
 
-          const list = role === 'all' ? SQUAD : SQUAD.filter((p) => p.role === role);
-          rosterGrid.innerHTML = list
-            .map(
-              (p) => `
-              <div class="roster-card sweep-host">
-                <div class="roster-top">
-                  <span class="roster-num">№ ${p.num}</span>
-                  <span class="roster-role">${p.role}</span>
-                </div>
-                <div class="roster-name">${p.name}</div>
-                <div class="roster-meta">${p.meta}</div>
-              </div>
-            `
-            )
-            .join('');
-        }
+          function pad2(n) {
+            return String(n).padStart(2, '0');
+          }
 
-        squadFilterBtns.forEach((btn) => {
-          btn.addEventListener('click', () => {
-            squadFilterBtns.forEach((b) => b.classList.remove('is-active'));
-            btn.classList.add('is-active');
-            renderRoster(btn.getAttribute('data-role'));
+          function renderDots() {
+            if (!dotsEl) return;
+            dotsEl.innerHTML = items
+              .map(
+                (p, idx) => `
+                <button
+                  type="button"
+                  class="carousel-dot ${idx === index ? 'is-active' : ''}"
+                  data-dot-idx="${idx}"
+                  role="tab"
+                  aria-selected="${idx === index ? 'true' : 'false'}"
+                >
+                  <span class="dot-num">${p.isStaff ? escapeHtml(p.num) : `№ ${escapeHtml(p.num)}`}</span>
+                  <span class="dot-surname">${escapeHtml(getSurname(p.name))}</span>
+                </button>
+              `
+              )
+              .join('');
+          }
+
+          function syncDots() {
+            if (!dotsEl) return;
+            const dotBtns = dotsEl.querySelectorAll('.carousel-dot');
+            dotBtns.forEach((btn, idx) => {
+              const active = idx === index;
+              btn.classList.toggle('is-active', active);
+              btn.setAttribute('aria-selected', active ? 'true' : 'false');
+              if (active && isActiveRoute) {
+                btn.scrollIntoView({ behavior: REDUCED_MOTION ? 'auto' : 'smooth', block: 'nearest', inline: 'center' });
+              }
+            });
+          }
+
+          function renderCurrentCard(direction = 0) {
+            if (!items.length) return;
+            const total = items.length;
+            const p = items[index];
+            const prevItem = items[(index - 1 + total) % total];
+            const nextItem = items[(index + 1) % total];
+            const numLabel = p.isStaff ? p.num : `№ ${p.num}`;
+
+            if (currNumEl) currNumEl.textContent = pad2(index + 1);
+            if (totalNumEl) totalNumEl.textContent = pad2(total);
+            if (progressFill) {
+              progressFill.style.width = `${(((index + 1) / total) * 100).toFixed(2)}%`;
+            }
+
+            if (ghostPrevNum) ghostPrevNum.textContent = prevItem.isStaff ? prevItem.num : `№ ${prevItem.num}`;
+            if (ghostPrevName) ghostPrevName.textContent = getSurname(prevItem.name);
+            if (ghostNextNum) ghostNextNum.textContent = nextItem.isStaff ? nextItem.num : `№ ${nextItem.num}`;
+            if (ghostNextName) ghostNextName.textContent = getSurname(nextItem.name);
+
+            if (cardRoleTag) {
+              cardRoleTag.textContent = p.isStaff ? 'ШТАБ КЛУБА' : p.role.toUpperCase();
+            }
+
+            const mediaMarkup = `
+                <div class="plate-empty-slot">
+                  <img class="plate-empty-crest" src="/assets/aistudio/logo_9aabb06e.png" alt="Герб ФК Молодечно" draggable="false" />
+                  <div class="plate-empty-num">${escapeHtml(numLabel)}</div>
+                  <div class="plate-empty-label">${p.isStaff ? 'Рамка для фото специалиста' : 'Рамка для фото игрока'}</div>
+                </div>
+              `;
+
+            const topbarHtml = `
+              <div class="plate-card-topbar">
+                <span class="plate-club-mark">
+                  <img src="/assets/aistudio/logo_9aabb06e.png" alt="" aria-hidden="true" draggable="false" />
+                  <span>ФК «Молодечно» · 1949</span>
+                </span>
+                <span class="plate-role-ribbon">${escapeHtml(p.role)}</span>
+              </div>
+            `;
+
+            const existingTopbar = playerPlate.querySelector('.plate-card-topbar');
+            if (existingTopbar) {
+              existingTopbar.outerHTML = topbarHtml;
+            } else {
+              playerPlate.insertAdjacentHTML('afterbegin', topbarHtml);
+            }
+
+            photoFrame.innerHTML = `
+              <span class="plate-bg-watermark" aria-hidden="true">${escapeHtml(p.num)}</span>
+              ${mediaMarkup}
+              <div class="plate-scrim" aria-hidden="true"></div>
+              <div class="plate-frame-meta">
+                <div class="plate-corner-id">
+                  <span class="plate-jersey-num">${escapeHtml(numLabel)}</span>
+                  <span class="plate-jersey-surname">${escapeHtml(getSurname(p.name))}</span>
+                </div>
+                <div class="plate-meta-bar">
+                  <span>${escapeHtml(p.role)}</span>
+                  <span aria-hidden="true">·</span>
+                  <span>${escapeHtml(p.meta)}</span>
+                </div>
+              </div>
+            `;
+
+            if (dossierNumber) dossierNumber.textContent = numLabel;
+            if (dossierRole) dossierRole.textContent = p.isStaff ? `Руководство и штаб · ${p.role}` : `${p.role} · ФК «Молодечно»`;
+            if (dossierName) dossierName.textContent = p.name;
+            if (dossierBio) {
+              dossierBio.textContent = p.bio || ROLE_BIO_DEFAULTS[p.role] || p.meta;
+            }
+
+            const specs = p.isStaff
+              ? [
+                  { label: 'Должность', val: p.role },
+                  { label: 'Направление', val: p.meta },
+                  { label: 'Клуб', val: 'ФК «Молодечно» (Молодечно-2018)' },
+                ]
+              : [
+                  { label: 'Игровой номер', val: `№ ${p.num}` },
+                  { label: 'Амплуа', val: p.role },
+                  { label: 'Гражданство и заявка', val: p.meta },
+                ];
+
+            if (dossierCards) {
+              dossierCards.innerHTML = specs
+                .map(
+                  (s) => `
+                  <div class="dossier-card">
+                    <span class="dossier-card-label">${escapeHtml(s.label)}</span>
+                    <span class="dossier-card-val">${escapeHtml(s.val)}</span>
+                  </div>
+                `
+                )
+                .join('');
+
+              if (!REDUCED_MOTION && direction !== 0) {
+                Array.from(dossierCards.children).forEach((row, i) => {
+                  row.animate(
+                    [
+                      { opacity: 0, transform: `translate3d(${direction > 0 ? 18 : -18}px, 0, 0)` },
+                      { opacity: 1, transform: 'translate3d(0, 0, 0)' },
+                    ],
+                    {
+                      duration: 320,
+                      delay: i * 42,
+                      easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+                      fill: 'both',
+                    }
+                  );
+                });
+              }
+            }
+
+            if (!REDUCED_MOTION && direction !== 0 && typeof playerPlate.animate === 'function') {
+              playerPlate.animate(
+                [
+                  {
+                    opacity: 0.45,
+                    transform: `translate3d(${direction > 0 ? 44 : -44}px, 0, 0) rotateY(${direction > 0 ? -14 : 14}deg) scale(0.95)`,
+                  },
+                  {
+                    opacity: 1,
+                    transform: 'translate3d(0, 0, 0) rotateY(0deg) scale(1)',
+                  },
+                ],
+                {
+                  duration: 420,
+                  easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+                }
+              );
+            }
+
+            syncDots();
+          }
+
+          function go(nextIdx, direction = 1) {
+            if (!items.length) return;
+            const total = items.length;
+            index = ((nextIdx % total) + total) % total;
+            renderCurrentCard(direction);
+          }
+
+          function setRoleFilter(role, startIndex = 0) {
+            activeRole = role;
+            squadFilterBtns.forEach((btn) =>
+              btn.classList.toggle('is-active', btn.getAttribute('data-role') === role)
+            );
+            if (role === 'coaches') {
+              items = COACHES.slice();
+            } else if (role === 'all') {
+              items = SQUAD.slice();
+            } else {
+              items = SQUAD.filter((p) => p.role === role);
+            }
+            index = Math.max(0, Math.min(startIndex, Math.max(0, items.length - 1)));
+            renderDots();
+            renderCurrentCard(0);
+          }
+
+          function restartAutoplay() {
+            window.clearInterval(autoplayTimer);
+            autoplayTimer = 0;
+            if (!autoplay || REDUCED_MOTION) return;
+            autoplayTimer = window.setInterval(() => {
+              if (!isActiveRoute || isDragging || isHovering || document.hidden) return;
+              go(index + 1, 1);
+            }, 4600);
+          }
+
+          function renderPhysicsFrame() {
+            rafId = 0;
+            if (!isActiveRoute || REDUCED_MOTION) {
+              card3d.style.transform = '';
+              return;
+            }
+
+            // Spring-damper horizontal drag physics
+            const stiffness = isDragging ? 0.36 : 0.16;
+            const damping = isDragging ? 0.62 : 0.76;
+            velX = (velX + (targetX - springX) * stiffness) * damping;
+            springX += velX;
+            if (!isDragging && Math.abs(springX) < 0.25 && Math.abs(velX) < 0.1) {
+              springX = 0;
+              velX = 0;
+            }
+
+            tiltX += (targetTiltX - tiltX) * 0.14;
+            tiltY += (targetTiltY - tiltY) * 0.14;
+
+            const dragRotY = Math.max(-18, Math.min(18, springX * 0.095));
+            const dragRotZ = Math.max(-5, Math.min(5, springX * 0.022));
+            const liftZ = isDragging ? 14 : isHovering ? 8 : 0;
+
+            card3d.style.transform = `translate3d(${springX.toFixed(2)}px, 0, ${liftZ}px) rotateX(${tiltX.toFixed(2)}deg) rotateY(${(tiltY + dragRotY).toFixed(2)}deg) rotateZ(${dragRotZ.toFixed(2)}deg)`;
+
+            const moving =
+              isDragging ||
+              isHovering ||
+              Math.abs(springX) > 0.2 ||
+              Math.abs(velX) > 0.1 ||
+              Math.abs(tiltX) > 0.05 ||
+              Math.abs(tiltY) > 0.05;
+
+            if (moving) {
+              rafId = requestAnimationFrame(renderPhysicsFrame);
+            }
+          }
+
+          function ensurePhysicsLoop() {
+            if (!isActiveRoute || REDUCED_MOTION || rafId) return;
+            rafId = requestAnimationFrame(renderPhysicsFrame);
+          }
+
+          // Pointer drag gestures on #playerViewport
+          viewport.addEventListener('pointerdown', (e) => {
+            if (e.button !== 0 && e.pointerType === 'mouse') return;
+            if (e.target instanceof Element && e.target.closest('.player-deck-ghost')) return;
+            isDragging = true;
+            activePointerId = e.pointerId;
+            dragStartX = e.clientX;
+            dragStartY = e.clientY;
+            dragStartTime = performance.now();
+            dragDx = 0;
+            targetX = 0;
+            viewport.classList.add('is-dragging');
+            try {
+              viewport.setPointerCapture(e.pointerId);
+            } catch {}
+            ensurePhysicsLoop();
           });
-        });
-        renderRoster('all');
+
+          viewport.addEventListener('pointermove', (e) => {
+            const rect = viewport.getBoundingClientRect();
+            const nx = (e.clientX - rect.left) / Math.max(rect.width, 1);
+            const ny = (e.clientY - rect.top) / Math.max(rect.height, 1);
+            card3d.style.setProperty('--mx', `${(nx * 100).toFixed(1)}%`);
+            card3d.style.setProperty('--my', `${(ny * 100).toFixed(1)}%`);
+
+            if (isDragging && e.pointerId === activePointerId) {
+              dragDx = e.clientX - dragStartX;
+              const dy = e.clientY - dragStartY;
+              // Soft resistance beyond 180px
+              const clamped = Math.sign(dragDx) * Math.min(210, Math.abs(dragDx) * 0.88);
+              targetX = clamped;
+              targetTiltX = Math.max(-7, Math.min(7, -dy * 0.025));
+              targetTiltY = 0;
+              ensurePhysicsLoop();
+              return;
+            }
+
+            if (e.pointerType === 'mouse' && !REDUCED_MOTION) {
+              isHovering = true;
+              targetTiltX = (0.5 - ny) * 10;
+              targetTiltY = (nx - 0.5) * 12;
+              ensurePhysicsLoop();
+            }
+          });
+
+          function finishDrag(e) {
+            if (!isDragging || (e && e.pointerId !== activePointerId)) return;
+            isDragging = false;
+            viewport.classList.remove('is-dragging');
+            if (activePointerId !== null) {
+              try {
+                viewport.releasePointerCapture(activePointerId);
+              } catch {}
+            }
+            activePointerId = null;
+
+            const elapsedMs = Math.max(1, performance.now() - dragStartTime);
+            const isFastSwipe = Math.abs(dragDx) > 36 && elapsedMs < 240;
+            const thresholdMet = Math.abs(dragDx) > 68 || isFastSwipe;
+
+            if (thresholdMet) {
+              const dir = dragDx < 0 ? 1 : -1;
+              springX = dir * 92;
+              velX = 0;
+              targetX = 0;
+              go(index + dir, dir);
+            } else {
+              targetX = 0;
+            }
+            dragDx = 0;
+            ensurePhysicsLoop();
+          }
+
+          viewport.addEventListener('pointerup', finishDrag);
+          viewport.addEventListener('pointercancel', finishDrag);
+          viewport.addEventListener('pointerleave', () => {
+            isHovering = false;
+            targetTiltX = 0;
+            targetTiltY = 0;
+            ensurePhysicsLoop();
+          });
+
+          // Buttons, ghost cards, dots, filters & keyboard arrows
+          if (ghostPrev) ghostPrev.addEventListener('click', () => go(index - 1, -1));
+          if (ghostNext) ghostNext.addEventListener('click', () => go(index + 1, 1));
+          if (prevBtn) prevBtn.addEventListener('click', () => go(index - 1, -1));
+          if (nextBtn) nextBtn.addEventListener('click', () => go(index + 1, 1));
+          if (dossierPrevBtn) dossierPrevBtn.addEventListener('click', () => go(index - 1, -1));
+          if (dossierNextBtn) dossierNextBtn.addEventListener('click', () => go(index + 1, 1));
+
+          if (autoplayBtn) {
+            autoplayBtn.addEventListener('click', () => {
+              autoplay = !autoplay;
+              autoplayBtn.setAttribute('aria-pressed', autoplay ? 'true' : 'false');
+              autoplayBtn.textContent = autoplay ? 'Автолистание: Вкл' : 'Автолистание: Выкл';
+              restartAutoplay();
+            });
+          }
+
+          if (dotsEl) {
+            dotsEl.addEventListener('click', (e) => {
+              const btn = e.target instanceof Element ? e.target.closest('[data-dot-idx]') : null;
+              if (!btn) return;
+              const nextIdx = Number(btn.getAttribute('data-dot-idx'));
+              if (Number.isNaN(nextIdx) || nextIdx === index) return;
+              go(nextIdx, nextIdx > index ? 1 : -1);
+            });
+          }
+
+          squadFilterBtns.forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const role = btn.getAttribute('data-role') || 'all';
+              setRoleFilter(role, 0);
+            });
+          });
+
+          document.addEventListener('keydown', (e) => {
+            if (!isActiveRoute) return;
+            const modalOpen = document.getElementById('modalBackdrop')?.classList.contains('open');
+            if (modalOpen) return;
+            if (e.key === 'ArrowLeft') {
+              e.preventDefault();
+              go(index - 1, -1);
+            } else if (e.key === 'ArrowRight') {
+              e.preventDefault();
+              go(index + 1, 1);
+            }
+          });
+
+          // Render Coaching Staff cards below the interactive deck
+          if (staffGrid) {
+            staffGrid.innerHTML = COACHES.map(
+              (c, idx) => `
+              <button type="button" class="staff-card sweep-host" data-staff-idx="${idx}">
+                <div class="staff-photo-frame">
+                  <img src="/assets/aistudio/logo_9aabb06e.png" alt="Герб ФК Молодечно" />
+                  <span>Рамка для фото</span>
+                </div>
+                <div class="staff-role">${escapeHtml(c.role)}</div>
+                <div class="staff-name">${escapeHtml(c.name)}</div>
+                <div class="staff-meta">${escapeHtml(c.meta)}</div>
+              </button>
+            `
+            ).join('');
+
+            staffGrid.addEventListener('click', (e) => {
+              const btn = e.target instanceof Element ? e.target.closest('[data-staff-idx]') : null;
+              if (!btn) return;
+              const idx = Number(btn.getAttribute('data-staff-idx'));
+              if (Number.isNaN(idx)) return;
+              setRoleFilter('coaches', idx);
+              const squadSection = document.getElementById('squadSection');
+              if (squadSection) {
+                squadSection.scrollIntoView({ behavior: REDUCED_MOTION ? 'auto' : 'smooth', block: 'start' });
+              }
+            });
+          }
+
+          setSquadCarouselActive = (active) => {
+            isActiveRoute = Boolean(active);
+            if (!isActiveRoute) {
+              if (rafId) {
+                cancelAnimationFrame(rafId);
+                rafId = 0;
+              }
+              targetX = 0;
+              springX = 0;
+              velX = 0;
+              tiltX = 0;
+              tiltY = 0;
+              card3d.style.transform = '';
+            } else {
+              ensurePhysicsLoop();
+            }
+          };
+
+          setRoleFilter('all', 0);
+        }
+        initSquadCarousel();
 
         /* =========================================================
-           8. NEWS & HISTORY CHRONICLE 1949–2026 (WIKIPEDIA + ABFF)
+           7. NEWS (HOME LATEST 3 + NEWS PAGE WITH PHOTO FRAMES) & HISTORY
            ========================================================= */
         const NEWS = [
           {
             date: '16.11.2026',
             cat: 'Итоги сезона',
+            photo: '/assets/aistudio/fans2_44d3e37e.jpg',
+            photoAlt: 'Команда и болельщики ФК Молодечно с трофеем на стадионе Городской',
             title: 'ФК «Молодечно» завершил сезон-2026 на 7-м месте Первой лиги',
             summary:
               'В 34 турах чемпионата бело-зелёные одержали 17 побед, забили 59 мячей и набрали 54 очка под руководством Юрия Пунтуса.',
@@ -9382,6 +10892,8 @@
           {
             date: '12.04.2026',
             cat: 'Клуб',
+            photo: '/assets/aistudio/fans_76a01086.jpg',
+            photoAlt: 'Болельщики и игроки ФК Молодечно на домашнем матче',
             title: 'Юрий Иосифович Пунтус назначен главным тренером ФК «Молодечно»',
             summary:
               'Опытнейший белорусский специалист возглавил бело-зелёных в апреле 2026 года после старта чемпионата в Первой лиге.',
@@ -9394,6 +10906,8 @@
           {
             date: '05.04.2026',
             cat: 'Матчи',
+            photo: '/assets/molodechno/day_sky_pitch.jpg',
+            photoAlt: 'Зелёный газон стадиона Городской в Молодечно перед матчем',
             title: 'Победный старт сезона: обыграли «Волну» в Пинске — 1:0',
             summary:
               'В 1-м туре MAXLINE-Первой лиги бело-зелёные добыли три очка на выезде против пинской «Волны».',
@@ -9406,6 +10920,8 @@
           {
             date: '24.11.2024',
             cat: 'Трофеи',
+            photo: '/assets/molodechno/club_backdrop.jpg',
+            photoAlt: 'Триумфальная атмосфера стадиона ФК Молодечно',
             title: 'Триумф Первой лиги 2024: золото и выход в элиту спустя 22 года',
             summary:
               'Вспоминаем легендарную золотую кампанию-2024, принесшую Молодечно второй титул победителя Первой лиги и путёвку в Высшую лигу.',
@@ -9418,6 +10934,8 @@
           {
             date: '19.09.2026',
             cat: 'Юношеская лига',
+            photo: '/assets/aistudio/fans_76a01086.jpg',
+            photoAlt: 'Юношеский резерв и поддержка болельщиков Молодечно',
             title: 'Воспитанники «Молодечно» в юношеском первенстве АБФФ',
             summary:
               'Клубная система подготовки объединяет 36 игроков заявки АБФФ и регулярно подпитывает основную обойму местными талантами.',
@@ -9430,6 +10948,8 @@
           {
             date: '02.10.2026',
             cat: 'Стадион',
+            photo: '/assets/molodechno/day_sky_pitch.jpg',
+            photoAlt: 'Стадион Городской в Молодечно на улице Машерова 6а',
             title: 'Стадион «Городской» — дом бело-зелёных на ул. Машерова, 6а',
             summary:
               'Арена вместимостью 4 560 зрителей с клубной базой и гостиницей принимает матчи чемпионата, Кубка Беларуси и юношеской лиги.',
@@ -9486,35 +11006,66 @@
           },
         ];
 
+        function buildNewsCardHtml(n, idx) {
+          return `
+            <button type="button" class="news-card sweep-host reveal-card" data-news-idx="${idx}">
+              <div>
+                <div class="news-photo-frame photo-frame" data-parallax-card>
+                  <div class="news-frame-inner">
+                    <img
+                      class="news-frame-crest"
+                      src="/assets/aistudio/logo_9aabb06e.png"
+                      alt=""
+                      aria-hidden="true"
+                    />
+                    <span class="news-frame-slot-label">Рамка для фото</span>
+                  </div>
+                  <div class="news-photo-glare" aria-hidden="true"></div>
+                  <div class="news-photo-sweep" aria-hidden="true"></div>
+                  <span class="news-photo-tag">${escapeHtml(n.cat)}</span>
+                </div>
+                <div class="news-card-body">
+                  <div class="news-meta">${escapeHtml(n.date)} · ${escapeHtml(n.cat)}</div>
+                  <h3 class="news-title">${escapeHtml(n.title)}</h3>
+                  <p class="news-summary">${escapeHtml(n.summary)}</p>
+                </div>
+              </div>
+              <div class="news-card-foot">
+                <span class="news-read">Читать полностью →</span>
+              </div>
+            </button>
+          `;
+        }
+
+        const homeNewsGrid = document.getElementById('homeNewsGrid');
         const newsGrid = document.getElementById('newsGrid');
         const historyGrid = document.getElementById('historyGrid');
         const editorialTitle = document.getElementById('editorialTitle');
 
-        newsGrid.innerHTML = NEWS.map(
-          (n, idx) => `
-          <button type="button" class="news-card sweep-host reveal-card" data-news-idx="${idx}">
-            <div>
-              <div class="news-meta">${n.date} · ${n.cat}</div>
-              <h3 class="news-title">${n.title}</h3>
-              <p class="news-summary">${n.summary}</p>
-            </div>
-            <span class="news-read">Читать полностью →</span>
-          </button>
-        `
-        ).join('');
+        if (homeNewsGrid) {
+          homeNewsGrid.innerHTML = NEWS.slice(0, 3)
+            .map((n, idx) => buildNewsCardHtml(n, idx))
+            .join('');
+        }
 
-        historyGrid.innerHTML = HISTORY_ERAS.map(
-          (e) => `
-          <article class="era-card sweep-host">
-            <div>
-              <div class="era-years">${e.years}</div>
-              <h3 class="era-title">${e.title}</h3>
-              <p class="news-summary">${e.summary}</p>
-            </div>
-            <div class="era-fact">${e.fact}</div>
-          </article>
-        `
-        ).join('');
+        if (newsGrid) {
+          newsGrid.innerHTML = NEWS.map((n, idx) => buildNewsCardHtml(n, idx)).join('');
+        }
+
+        if (historyGrid) {
+          historyGrid.innerHTML = HISTORY_ERAS.map(
+            (e) => `
+            <article class="era-card sweep-host">
+              <div>
+                <div class="era-years">${e.years}</div>
+                <h3 class="era-title">${e.title}</h3>
+                <p class="news-summary">${e.summary}</p>
+              </div>
+              <div class="era-fact">${e.fact}</div>
+            </article>
+          `
+          ).join('');
+        }
 
         const switchBtns = Array.from(document.querySelectorAll('.switch-btn'));
         switchBtns.forEach((btn) => {
@@ -9522,183 +11073,98 @@
             const view = btn.getAttribute('data-ed-view');
             switchBtns.forEach((b) => b.classList.remove('is-active'));
             btn.classList.add('is-active');
-            newsGrid.classList.toggle('is-hidden', view !== 'news');
-            historyGrid.classList.toggle('is-hidden', view !== 'history');
-            editorialTitle.innerHTML = `<span class="mask-clip"><span class="mask-inner is-revealed">${
-              view === 'news' ? 'Новости клуба' : 'Летопись 1949–2026'
-            }</span></span>`;
+            if (newsGrid) newsGrid.classList.toggle('is-hidden', view !== 'news');
+            if (historyGrid) historyGrid.classList.toggle('is-hidden', view !== 'history');
+            if (editorialTitle) {
+              editorialTitle.innerHTML = `<span class="mask-clip"><span class="mask-inner is-revealed">${
+                view === 'news' ? 'Новости клуба' : 'Летопись 1949–2026'
+              }</span></span>`;
+            }
           });
         });
 
         /* =========================================================
-           9. CLUB STORE (3 WHITE & GREEN FC MOLODECHNO 2026 KITS)
+           9. CLUB STORE (PHOTO FRAMES & DESCRIPTIONS ONLY)
            ========================================================= */
-        function buildJerseySvg({ body, trim, collar, stripe, textColor, num }) {
-          return `
-            <svg class="kit-svg" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">
-              <defs>
-                <linearGradient id="shade-${num}" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0.16" />
-                  <stop offset="55%" stop-color="#000000" stop-opacity="0" />
-                  <stop offset="100%" stop-color="#000000" stop-opacity="0.16" />
-                </linearGradient>
-              </defs>
-              <!-- Jersey silhouette -->
-              <path d="M74 26 L146 26 L196 58 L178 100 L156 88 L156 196 C156 201 152 204 147 204 L73 204 C68 204 64 201 64 196 L64 88 L42 100 L24 58 Z"
-                    fill="${body}" stroke="${trim}" stroke-width="2.6" stroke-linejoin="round" />
-              <!-- Subtle vertical jacquard stripe -->
-              <rect x="97" y="42" width="26" height="160" fill="${stripe}" opacity="0.22" />
-              <!-- Side panels -->
-              <path d="M64 90 L73 90 L73 202 L64 202 Z" fill="${trim}" opacity="0.92" />
-              <path d="M147 90 L156 90 L156 202 L147 202 Z" fill="${trim}" opacity="0.92" />
-              <!-- Sleeve cuffs -->
-              <path d="M24 58 L42 100 L48 96 L31 55 Z" fill="${trim}" />
-              <path d="M196 58 L178 100 L172 96 L189 55 Z" fill="${trim}" />
-              <!-- V-collar -->
-              <path d="M84 26 L110 50 L136 26 L126 26 L110 40 L94 26 Z" fill="${collar}" />
-              <!-- Club crest on chest -->
-              <image href="/assets/aistudio/logo_9aabb06e.png" x="122" y="64" width="22" height="22" />
-              <!-- Chest inscription & number -->
-              <text x="110" y="114" fill="${textColor}" font-family="Tektur, Oswald, sans-serif" font-weight="800" font-size="11.5" letter-spacing="1.6" text-anchor="middle">МАЛАДЗЕЧНА</text>
-              <text x="110" y="158" fill="${textColor}" font-family="Oswald, sans-serif" font-weight="700" font-size="36" letter-spacing="1" text-anchor="middle">${num}</text>
-              <text x="110" y="177" fill="${textColor}" opacity="0.72" font-family="JetBrains Mono, monospace" font-weight="600" font-size="8.5" letter-spacing="2" text-anchor="middle">EST. 1949</text>
-              <!-- Soft fabric lighting -->
-              <path d="M74 26 L146 26 L196 58 L178 100 L156 88 L156 196 C156 201 152 204 147 204 L73 204 C68 204 64 201 64 196 L64 88 L42 100 L24 58 Z"
-                    fill="url(#shade-${num})" pointer-events="none" />
-            </svg>
-          `;
-        }
-
         const STORE_KITS = [
           {
             id: 'home',
+            tag: 'Домашняя · 2026',
             name: 'Игровая футболка Домашняя 2026',
             price: '120 BYN',
             desc: 'Классическая белоснежная форма с изумрудно-зелёными манжетами, боковыми вставками и гербом «Маладзечна 1949».',
-            sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
-            darkPedestal: false,
-            svg: buildJerseySvg({
-              body: '#ffffff',
-              trim: '#007a33',
-              collar: '#007a33',
-              stripe: '#007a33',
-              textColor: '#007a33',
-              num: '27',
-            }),
           },
           {
             id: 'away',
+            tag: 'Гостевая · 2026',
             name: 'Игровая футболка Гостевая 2026',
             price: '120 BYN',
             desc: 'Насыщенный клубный зелёный комплект с контрастной белой отделкой ворота, рукавов и фирменным шевроном.',
-            sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
-            darkPedestal: false,
-            svg: buildJerseySvg({
-              body: '#007a33',
-              trim: '#ffffff',
-              collar: '#ffffff',
-              stripe: '#045224',
-              textColor: '#ffffff',
-              num: '14',
-            }),
           },
           {
             id: 'third',
+            tag: 'Лимитированная · 1949',
             name: 'Футболка «Наследие 1949» 2026',
             price: '125 BYN',
             desc: 'Лимитированный хвойно-зелёный комплект с изумрудными акцентами и памятной маркировкой года основания клуба.',
-            sizes: ['S', 'M', 'L', 'XL', 'XXL'],
-            darkPedestal: true,
-            svg: buildJerseySvg({
-              body: '#09381d',
-              trim: '#4ade80',
-              collar: '#4ade80',
-              stripe: '#22c55e',
-              textColor: '#e8faef',
-              num: '49',
-            }),
           },
         ];
 
-        const selectedSizes = { home: 'L', away: 'L', third: 'L' };
         const storeGrid = document.getElementById('storeGrid');
-        storeGrid.innerHTML = STORE_KITS.map(
-          (kit) => `
-          <article class="kit-card sweep-host reveal-card" data-kit-id="${kit.id}">
-            <div class="kit-visual ${kit.darkPedestal ? 'kit-visual--dark' : ''} photo-frame">
-              ${kit.svg}
-            </div>
-            <div class="kit-body">
-              <div>
+        if (storeGrid) {
+          storeGrid.innerHTML = STORE_KITS.map(
+            (kit) => `
+            <article class="kit-card sweep-host reveal-card" data-kit-id="${escapeHtml(kit.id)}">
+              <div class="kit-photo-frame photo-frame" data-parallax-card>
+                <div class="kit-frame-inner">
+                  <img
+                    class="kit-frame-crest"
+                    src="/assets/aistudio/logo_9aabb06e.png"
+                    alt="ФК Молодечно — ${escapeHtml(kit.name)}"
+                  />
+                  <span class="kit-frame-slot-label">Рамка для фото товара</span>
+                </div>
+                <div class="news-photo-glare" aria-hidden="true"></div>
+                <div class="news-photo-sweep" aria-hidden="true"></div>
+                <span class="news-photo-tag">${escapeHtml(kit.tag)}</span>
+              </div>
+              <div class="kit-body">
                 <div class="kit-head">
-                  <h3 class="kit-name">${kit.name}</h3>
-                  <span class="kit-price">${kit.price}</span>
+                  <h3 class="kit-name">${escapeHtml(kit.name)}</h3>
+                  <span class="kit-price">${escapeHtml(kit.price)}</span>
                 </div>
-                <p class="kit-desc">${kit.desc}</p>
+                <p class="kit-desc">${escapeHtml(kit.desc)}</p>
               </div>
-              <div>
-                <div class="kit-sizes">
-                  ${kit.sizes
-                    .map(
-                      (s) =>
-                        `<button type="button" class="size-btn ${s === 'L' ? 'is-active' : ''}" data-kit="${kit.id}" data-size="${s}">${s}</button>`
-                    )
-                    .join('')}
-                </div>
-                <button type="button" class="btn-primary kit-cta" data-order-kit="${kit.id}">
-                  Оформить заявку
-                </button>
-              </div>
-            </div>
-          </article>
-        `
-        ).join('');
-
-        storeGrid.addEventListener('click', (e) => {
-          const sizeBtn = e.target.closest('.size-btn');
-          if (sizeBtn) {
-            const kitId = sizeBtn.getAttribute('data-kit');
-            const size = sizeBtn.getAttribute('data-size');
-            selectedSizes[kitId] = size;
-            sizeBtn.parentElement
-              .querySelectorAll('.size-btn')
-              .forEach((b) => b.classList.toggle('is-active', b === sizeBtn));
-            return;
-          }
-          const orderBtn = e.target.closest('[data-order-kit]');
-          if (orderBtn) {
-            const kitId = orderBtn.getAttribute('data-order-kit');
-            const kit = STORE_KITS.find((k) => k.id === kitId);
-            if (kit) openOrderModal(kit, selectedSizes[kitId] || 'L');
-          }
-        });
+            </article>
+          `
+          ).join('');
+        }
 
         /* =========================================================
            10. EDITORIAL SCROLL REVEALS (MASKS, BIG WORD, STAGGER CARDS)
            ========================================================= */
         const heroSection = document.getElementById('top');
         const introSection = document.getElementById('introSection');
-        const clubHub = document.getElementById('clubHub');
+        const clubAbout = document.getElementById('clubAbout');
         const nightBand = document.getElementById('nightBand');
         const bigWordLetters = Array.from(document.querySelectorAll('#bigWord i'));
         const allMasks = Array.from(document.querySelectorAll('.mask-inner'));
         const allRevealCards = Array.from(document.querySelectorAll('.reveal-card'));
 
         if (REDUCED_MOTION) {
-          heroSection.classList.add('is-visible');
-          introSection.classList.add('is-visible');
-          clubHub.classList.add('is-visible');
-          nightBand.classList.add('is-visible');
+          heroSection?.classList.add('is-visible');
+          introSection?.classList.add('is-visible');
+          clubAbout?.classList.add('is-visible');
+          nightBand?.classList.add('is-visible');
           bigWordLetters.forEach((l) => l.classList.add('is-revealed'));
           allMasks.forEach((m) => m.classList.add('is-revealed'));
           allRevealCards.forEach((c) => c.classList.add('is-revealed'));
           document
             .querySelectorAll('#heroHeadline .mask-clip')
             .forEach((c) => c.classList.add('is-settled'));
-          hubInView = true;
         } else {
           window.setTimeout(() => {
-            heroSection.classList.add('is-visible');
+            heroSection?.classList.add('is-visible');
             document
               .querySelectorAll('#heroHeadline .mask-inner')
               .forEach((m) => m.classList.add('is-revealed'));
@@ -9723,19 +11189,14 @@
                   });
                 }
 
-                if (entry.target === clubHub) {
-                  hubInView = true;
-                  lastTick = performance.now();
-                }
-
                 sectionObserver.unobserve(entry.target);
               });
             },
             { threshold: 0.12 }
           );
-          sectionObserver.observe(introSection);
-          sectionObserver.observe(clubHub);
-          sectionObserver.observe(nightBand);
+          if (introSection) sectionObserver.observe(introSection);
+          if (clubAbout) sectionObserver.observe(clubAbout);
+          if (nightBand) sectionObserver.observe(nightBand);
 
           const maskObserver = new IntersectionObserver(
             (entries) => {
@@ -9799,8 +11260,11 @@
         const modalContent = document.getElementById('modalContent');
         const modalClose = document.getElementById('modalClose');
 
+        const modalCardEl = modalBackdrop.querySelector('.modal-card');
+
         function closeModal() {
           modalBackdrop.classList.remove('open');
+          modalCardEl?.classList.remove('modal-card--article');
         }
 
         function bindModalForm(titleDone, textDone) {
@@ -9820,6 +11284,7 @@
 
         function openContactModal() {
           closeMenu();
+          modalCardEl?.classList.remove('modal-card--article');
           modalContent.innerHTML = `
             <div class="modal-kicker">Стадион «Городской» · Молодечно</div>
             <h3 class="modal-title" id="modalTitle">Связаться с клубом</h3>
@@ -9849,38 +11314,32 @@
           );
         }
 
-        function openOrderModal(kit, size) {
-          closeMenu();
-          modalContent.innerHTML = `
-            <div class="modal-kicker">Клубный магазин · ${kit.price}</div>
-            <h3 class="modal-title" id="modalTitle">${kit.name}</h3>
-            <p class="modal-subtitle">Выбранный размер: <strong>${size}</strong> · Самовывоз в офисе клуба (ул. Машерова, 6а) или в день матча на стадионе «Городской».</p>
-            <form id="modalForm">
-              <div class="modal-field">
-                <label for="oName">Имя и фамилия</label>
-                <input id="oName" type="text" required placeholder="Дмитрий Петров" />
-              </div>
-              <div class="modal-field">
-                <label for="oPhone">Контактный телефон</label>
-                <input id="oPhone" type="tel" required placeholder="+375 (29) 000-00-00" />
-              </div>
-              <button type="submit" class="btn-primary modal-submit">Забронировать размер ${size}</button>
-            </form>
-          `;
-          modalBackdrop.classList.add('open');
-          bindModalForm(
-            'Заявка принята',
-            `Комплект «${kit.name}» (размер ${size}) зарезервирован. Мы уточним удобное время получения по телефону.`
-          );
-        }
-
         function openNewsModal(article) {
+          closeMenu();
+          modalCardEl?.classList.add('modal-card--article');
+          const photoHtml = `
+            <div class="news-photo-frame photo-frame modal-article-photo" data-parallax-card>
+              <div class="news-frame-inner">
+                <img
+                  class="news-frame-crest"
+                  src="/assets/aistudio/logo_9aabb06e.png"
+                  alt=""
+                  aria-hidden="true"
+                />
+                <span class="news-frame-slot-label">Рамка для фото</span>
+              </div>
+              <div class="news-photo-glare" aria-hidden="true"></div>
+              <div class="news-photo-sweep" aria-hidden="true"></div>
+              <span class="news-photo-tag">${escapeHtml(article.cat)}</span>
+            </div>
+          `;
           modalContent.innerHTML = `
-            <div class="modal-kicker">${article.date} · ${article.cat}</div>
-            <h3 class="modal-title" id="modalTitle">${article.title}</h3>
-            ${article.body.map((p) => `<p class="modal-note">${p}</p>`).join('')}
-            <div style="display:flex;gap:12px;margin-top:20px;flex-wrap:wrap;">
-              <a href="${article.url}" target="_blank" rel="noopener noreferrer" class="btn-outline">Источник материала →</a>
+            ${photoHtml}
+            <div class="modal-kicker">${escapeHtml(article.date)} · ${escapeHtml(article.cat)}</div>
+            <h3 class="modal-title" id="modalTitle">${escapeHtml(article.title)}</h3>
+            ${article.body.map((p) => `<p class="modal-note">${escapeHtml(p)}</p>`).join('')}
+            <div style="display:flex;gap:12px;margin-top:24px;flex-wrap:wrap;">
+              <a href="${escapeHtml(article.url)}" target="_blank" rel="noopener noreferrer" class="btn-outline">Источник материала →</a>
               <button type="button" class="btn-primary" id="modalAck" style="height:44px">Закрыть</button>
             </div>
           `;
@@ -9888,12 +11347,15 @@
           document.getElementById('modalAck').addEventListener('click', closeModal);
         }
 
-        newsGrid.addEventListener('click', (e) => {
-          const card = e.target.closest('[data-news-idx]');
+        function handleNewsGridClick(e) {
+          const card = e.target instanceof Element ? e.target.closest('[data-news-idx]') : null;
           if (!card) return;
           const idx = Number(card.getAttribute('data-news-idx'));
           if (NEWS[idx]) openNewsModal(NEWS[idx]);
-        });
+        }
+
+        if (homeNewsGrid) homeNewsGrid.addEventListener('click', handleNewsGridClick);
+        if (newsGrid) newsGrid.addEventListener('click', handleNewsGridClick);
 
         document.querySelectorAll('[data-open-modal="contact"]').forEach((el) => {
           el.addEventListener('click', openContactModal);
@@ -9911,16 +11373,12 @@
         });
 
         /* =========================================================
-           12. MULTI-PAGE HASH ROUTER (HOME / MATCHES / SQUAD / NEWS / SHOP)
+           12. MULTI-PAGE HASH ROUTER (HOME / SQUAD / NEWS / SHOP)
            ========================================================= */
         const PAGE_ROUTES = {
           home: {
             hash: '#/',
             title: 'ФК «Молодечно» (Молодечно-2018) — Официальный портал',
-          },
-          matches: {
-            hash: '#/matches',
-            title: 'Матч-центр и таблица · ФК «Молодечно»',
           },
           squad: {
             hash: '#/squad',
@@ -9953,13 +11411,15 @@
             clean === '#/' ||
             clean === '#top' ||
             clean === '#introsection' ||
-            clean === '#clubhub' ||
-            clean === '#portalhub' ||
+            clean === '#/matches' ||
+            clean === '#matchcenter' ||
+            clean === '#homestandings' ||
+            clean === '#homenews' ||
+            clean === '#clubabout' ||
             clean === '#nightband'
           ) {
             return 'home';
           }
-          if (clean === '#/matches' || clean === '#matchcenter') return 'matches';
           if (clean === '#/squad' || clean === '#squadsection') return 'squad';
           if (clean === '#/news' || clean === '#editorialsection') return 'news';
           if (clean === '#/shop' || clean === '#clubstore') return 'shop';
@@ -10022,6 +11482,7 @@
             window.scrollTo({ top: 0, behavior: 'instant' });
           }
 
+          setSquadCarouselActive(targetRoute === 'squad');
           revealPageElements(pageViews.get(targetRoute), targetRoute);
           window.requestAnimationFrame(updateScrollProgress);
         }
