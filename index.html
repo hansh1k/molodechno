@@ -7977,15 +7977,18 @@
 
       /* ================= REFINED WIDE LAYOUTS, COLLECTOR SQUAD CARDS & PHOTO-FRAME STORE ================= */
       #homeNews .container,
-      #editorialSection .container {
+      #editorialSection .container,
+      #newsCardsBand .container {
         max-width: min(1580px, 95vw);
       }
 
-      #squadSection .container {
+      #squadSection .container,
+      #squadCardsBand .container {
         max-width: min(1540px, 95vw);
       }
 
-      #clubStore .container {
+      #clubStore .container,
+      #shopCardsBand .container {
         max-width: min(1480px, 95vw);
       }
 
@@ -8307,6 +8310,159 @@
       .dossier-card-val {
         font-size: 16px;
         font-weight: 600;
+      }
+
+      /* Split Backgrounds on Squad, News & Store Pages */
+      .squad-header-band,
+      .subpage-header-band {
+        padding-bottom: 34px !important;
+      }
+
+      .squad-header-band .carousel-progress-shell,
+      .subpage-header-band .band-header {
+        margin-bottom: 0;
+      }
+
+      .squad-cards-band,
+      .club-backdrop-band {
+        position: relative;
+        z-index: 2;
+        overflow: hidden;
+        padding: 52px 0 88px !important;
+        border-top: 2px solid rgba(0, 148, 64, 0.55);
+        background:
+          linear-gradient(
+            180deg,
+            rgba(246, 253, 249, 0.34) 0%,
+            rgba(242, 251, 246, 0.2) 52%,
+            rgba(235, 248, 240, 0.38) 100%
+          ),
+          url('/assets/molodechno/club_backdrop.jpg') center center / cover no-repeat;
+        box-shadow: inset 0 18px 38px rgba(4, 24, 12, 0.14);
+      }
+
+      .squad-band-particles,
+      .band-particles {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 1;
+        pointer-events: none;
+        display: block;
+      }
+
+      .squad-cards-band > .container,
+      .club-backdrop-band > .container {
+        position: relative;
+        z-index: 2;
+      }
+
+      .club-backdrop-band .news-card,
+      .club-backdrop-band .era-card,
+      .club-backdrop-band .kit-card,
+      .club-backdrop-band .shop-meta-bar {
+        background: rgba(6, 22, 13, 0.9);
+        border: 1px solid rgba(0, 148, 64, 0.36);
+        border-top: 2px solid #00b04d;
+        box-shadow: 0 18px 42px rgba(6, 36, 18, 0.18);
+      }
+
+      .club-backdrop-band .news-card:hover,
+      .club-backdrop-band .era-card:hover,
+      .club-backdrop-band .kit-card:hover {
+        background: rgba(8, 32, 18, 0.96);
+        border-color: rgba(74, 222, 128, 0.68);
+        box-shadow: 0 24px 54px rgba(6, 36, 18, 0.28);
+      }
+
+      .squad-cards-band .player-card-3d {
+        box-shadow:
+          0 26px 64px rgba(5, 32, 16, 0.36),
+          inset 0 1px 0 rgba(255, 255, 255, 0.16),
+          inset 0 0 48px rgba(0, 148, 64, 0.12);
+      }
+
+      .squad-cards-band .player-deck-ghost {
+        box-shadow: 0 18px 36px rgba(5, 32, 16, 0.24);
+      }
+
+      .squad-cards-band .dossier-head {
+        border-bottom-color: rgba(0, 122, 52, 0.26);
+      }
+
+      .squad-cards-band .dossier-number {
+        color: #007a34;
+        text-shadow: 0 2px 10px rgba(0, 122, 52, 0.12);
+      }
+
+      .squad-cards-band .dossier-role {
+        color: #007a34;
+      }
+
+      .squad-cards-band .dossier-name {
+        color: #081e11;
+      }
+
+      .squad-cards-band .dossier-bio-box {
+        background: rgba(255, 255, 255, 0.78);
+        border: 1px solid rgba(0, 128, 55, 0.24);
+        border-left: 3px solid #009440;
+        color: #153121;
+        box-shadow: 0 12px 28px rgba(6, 36, 18, 0.08);
+      }
+
+      .squad-cards-band .dossier-card {
+        background: rgba(255, 255, 255, 0.78);
+        border: 1px solid rgba(0, 128, 55, 0.22);
+        border-left: 3px solid #009440;
+        box-shadow: 0 8px 20px rgba(6, 36, 18, 0.06);
+      }
+
+      .squad-cards-band .dossier-card:hover {
+        background: rgba(220, 252, 231, 0.92);
+        border-color: rgba(0, 148, 64, 0.52);
+        border-left-color: #007a34;
+      }
+
+      .squad-cards-band .dossier-card-label {
+        color: #325942;
+      }
+
+      .squad-cards-band .dossier-card-val {
+        color: #081e11;
+      }
+
+      .squad-cards-band .dossier-actions .btn-outline {
+        color: #0b2917;
+        border-color: rgba(0, 128, 55, 0.44);
+        background: rgba(255, 255, 255, 0.8);
+      }
+
+      .squad-cards-band .dossier-actions .btn-outline:hover {
+        background: #009440;
+        border-color: #009440;
+        color: #ffffff;
+      }
+
+      .squad-cards-band .coaching-staff-block {
+        border-top-color: rgba(0, 128, 55, 0.24);
+      }
+
+      .squad-cards-band .coaching-staff-title {
+        color: #081e11;
+      }
+
+      .squad-cards-band .staff-card {
+        background: rgba(6, 22, 13, 0.9);
+        border: 1px solid rgba(0, 148, 64, 0.36);
+        border-top: 2px solid #00b04d;
+        box-shadow: 0 14px 32px rgba(6, 36, 18, 0.16);
+      }
+
+      .squad-cards-band .staff-card:hover {
+        background: rgba(8, 32, 18, 0.96);
+        border-color: rgba(74, 222, 128, 0.65);
       }
 
       /* Store Photo Frames Only (No Booking Controls) */
@@ -8837,9 +8993,6 @@
                 г. Молодечно, ул. Машерова, 6а · Стадион «Городской» (4 560 мест) ·
                 Бело-зелёные традиции с 1949 года.
               </p>
-              <button type="button" class="btn-primary night-cta" data-open-modal="contact">
-                Связаться с клубом
-              </button>
             </div>
           </div>
         </div>
@@ -8860,7 +9013,7 @@
         </div>
 
       <!-- ================= SQUAD & COACHING STAFF (3D DRAGGABLE PLAYER DECK) ================= -->
-      <section class="editorial-band" id="squadSection">
+      <section class="editorial-band squad-header-band" id="squadSection">
         <div class="container">
           <div class="band-header">
             <div>
@@ -8907,7 +9060,12 @@
             </div>
             <div class="carousel-dots" id="squadDots" role="tablist" aria-label="Список игроков"></div>
           </div>
+        </div>
+      </section>
 
+      <section class="editorial-band squad-cards-band club-backdrop-band" id="squadCardsBand">
+        <canvas class="squad-band-particles band-particles" id="squadBandParticles" aria-hidden="true"></canvas>
+        <div class="container">
           <div class="player-showcase-grid">
             <div class="player-viewport" id="playerViewport" aria-label="Интерактивная карточка игрока — перетащите влево или вправо">
               <button type="button" class="player-deck-ghost is-prev" id="ghostPrev" aria-label="Открыть предыдущего игрока">
@@ -8973,7 +9131,7 @@
         </div>
 
       <!-- ================= NEWS & CLUB CHRONICLE 1949–2026 ================= -->
-      <section class="editorial-band" id="editorialSection">
+      <section class="editorial-band subpage-header-band" id="editorialSection">
         <div class="container">
           <div class="band-header">
             <div>
@@ -8991,7 +9149,12 @@
               </button>
             </div>
           </div>
+        </div>
+      </section>
 
+      <section class="editorial-band club-backdrop-band" id="newsCardsBand">
+        <canvas class="band-particles" id="newsBandParticles" aria-hidden="true"></canvas>
+        <div class="container">
           <div class="news-grid" id="newsGrid"></div>
           <div class="history-grid is-hidden" id="historyGrid"></div>
         </div>
@@ -9012,7 +9175,7 @@
         </div>
 
       <!-- ================= CLUB STORE ================= -->
-      <section class="editorial-band" id="clubStore">
+      <section class="editorial-band subpage-header-band" id="clubStore">
         <div class="container">
           <div class="band-header">
             <div>
@@ -9026,7 +9189,12 @@
               витрина бело-зелёных комплектов.
             </p>
           </div>
+        </div>
+      </section>
 
+      <section class="editorial-band club-backdrop-band" id="shopCardsBand">
+        <canvas class="band-particles" id="shopBandParticles" aria-hidden="true"></canvas>
+        <div class="container">
           <div class="store-grid" id="storeGrid"></div>
 
           <div class="shop-meta-bar reveal-card">
@@ -11713,6 +11881,231 @@
           if (!REDUCED_MOTION) {
             rafId = requestAnimationFrame(tick);
           }
+        })();
+
+        /* Floating green & white particles over all club_backdrop.jpg card bands (Squad, News, Store) */
+        (function initClubBackdropBandParticles() {
+          function attachBandParticles(band, canvas) {
+            if (!band || !canvas) return;
+            const ctx = canvas.getContext('2d');
+            if (!ctx) return;
+
+            let width = 0;
+            let height = 0;
+            let dpr = 1;
+            let particles = [];
+            let rafId = 0;
+            let pointerX = -9999;
+            let pointerY = -9999;
+
+            const GREEN_TONES = [
+              [0, 128, 55],
+              [0, 148, 64],
+              [16, 168, 92],
+              [22, 163, 74],
+            ];
+            const WHITE_EMERALD_TONES = [
+              [255, 255, 255],
+              [220, 252, 231],
+            ];
+
+            function makeParticle(randomY) {
+              const isGreen = Math.random() < 0.68;
+              const palette = isGreen ? GREEN_TONES : WHITE_EMERALD_TONES;
+              const rgb = palette[Math.floor(Math.random() * palette.length)];
+              const kindRoll = Math.random();
+              const kind = kindRoll < 0.2 ? 'glint' : kindRoll < 0.48 ? 'bokeh' : 'spark';
+              const radius =
+                kind === 'bokeh'
+                  ? 4.2 + Math.random() * 7.8
+                  : kind === 'glint'
+                    ? 2.8 + Math.random() * 3.8
+                    : 1.6 + Math.random() * 2.8;
+
+              return {
+                x: Math.random() * Math.max(1, width),
+                y: randomY ? Math.random() * Math.max(1, height) : height + 20 + Math.random() * 70,
+                vx: (Math.random() - 0.5) * 0.24,
+                vy: -(0.22 + Math.random() * 0.52),
+                radius,
+                kind,
+                isGreen,
+                rgb,
+                baseAlpha:
+                  kind === 'bokeh'
+                    ? 0.26 + Math.random() * 0.24
+                    : kind === 'glint'
+                      ? 0.62 + Math.random() * 0.32
+                      : 0.52 + Math.random() * 0.36,
+                phase: Math.random() * Math.PI * 2,
+                twinkleSpeed: 0.9 + Math.random() * 2.1,
+                swayAmp: 0.18 + Math.random() * 0.44,
+                swayFreq: 0.4 + Math.random() * 0.9,
+              };
+            }
+
+            function resize() {
+              const rect = band.getBoundingClientRect();
+              const nextW = Math.round(rect.width);
+              const nextH = Math.round(rect.height);
+              if (nextW <= 0 || nextH <= 0) {
+                width = 0;
+                height = 0;
+                return;
+              }
+              dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+              width = nextW;
+              height = nextH;
+              canvas.width = Math.max(1, Math.round(width * dpr));
+              canvas.height = Math.max(1, Math.round(height * dpr));
+              ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+              const targetCount = Math.max(38, Math.min(76, Math.round((width * height) / 20000)));
+              if (particles.length === 0) {
+                for (let i = 0; i < targetCount; i++) particles.push(makeParticle(true));
+              } else if (particles.length < targetCount) {
+                while (particles.length < targetCount) particles.push(makeParticle(true));
+              } else if (particles.length > targetCount) {
+                particles.length = targetCount;
+              }
+              if (REDUCED_MOTION) drawFrame(0);
+              else if (!rafId && !document.hidden) rafId = requestAnimationFrame(tick);
+            }
+
+            band.addEventListener(
+              'pointermove',
+              (e) => {
+                const rect = band.getBoundingClientRect();
+                pointerX = e.clientX - rect.left;
+                pointerY = e.clientY - rect.top;
+              },
+              { passive: true }
+            );
+            band.addEventListener('pointerleave', () => {
+              pointerX = -9999;
+              pointerY = -9999;
+            });
+
+            if (typeof ResizeObserver === 'function') {
+              const ro = new ResizeObserver(() => resize());
+              ro.observe(band);
+            }
+            window.addEventListener('resize', resize, { passive: true });
+            window.addEventListener('hashchange', () => window.requestAnimationFrame(resize));
+
+            function drawGlintStar(x, y, r, rgba, alpha, isGreen) {
+              ctx.save();
+              ctx.translate(x, y);
+              const haloRgb = isGreen ? rgba : '0, 148, 64';
+              const grad = ctx.createRadialGradient(0, 0, 0, 0, 0, r * 3.8);
+              grad.addColorStop(0, `rgba(${haloRgb}, ${Math.min(1, alpha * 0.85)})`);
+              grad.addColorStop(0.4, `rgba(${haloRgb}, ${alpha * 0.34})`);
+              grad.addColorStop(1, `rgba(${haloRgb}, 0)`);
+              ctx.fillStyle = grad;
+              ctx.beginPath();
+              ctx.arc(0, 0, r * 3.8, 0, Math.PI * 2);
+              ctx.fill();
+
+              ctx.fillStyle = isGreen
+                ? `rgba(255, 255, 255, ${Math.min(1, alpha * 0.92)})`
+                : `rgba(255, 255, 255, ${Math.min(1, alpha)})`;
+              const arm = r * 2.5;
+              const waist = r * 0.34;
+              ctx.beginPath();
+              ctx.moveTo(0, -arm);
+              ctx.quadraticCurveTo(waist, -waist, arm, 0);
+              ctx.quadraticCurveTo(waist, waist, 0, arm);
+              ctx.quadraticCurveTo(-waist, waist, -arm, 0);
+              ctx.quadraticCurveTo(-waist, -waist, 0, -arm);
+              ctx.closePath();
+              ctx.fill();
+              ctx.restore();
+            }
+
+            function drawFrame(nowMs) {
+              if (width <= 0 || height <= 0) return;
+              const t = nowMs / 1000;
+              ctx.clearRect(0, 0, width, height);
+
+              for (let i = 0; i < particles.length; i++) {
+                const p = particles[i];
+                if (!REDUCED_MOTION) {
+                  p.x += p.vx + Math.sin(t * p.swayFreq + p.phase) * p.swayAmp;
+                  p.y += p.vy;
+
+                  const dx = p.x - pointerX;
+                  const dy = p.y - pointerY;
+                  const distSq = dx * dx + dy * dy;
+                  if (distSq < 19600 && distSq > 1) {
+                    const dist = Math.sqrt(distSq);
+                    const push = ((140 - dist) / 140) * 0.42;
+                    p.x += (dx / dist) * push;
+                    p.y += (dy / dist) * push;
+                  }
+
+                  if (p.y < -30) {
+                    particles[i] = makeParticle(false);
+                    continue;
+                  }
+                  if (p.x < -30) p.x = width + 24;
+                  if (p.x > width + 30) p.x = -24;
+                }
+
+                const twinkle = 0.62 + 0.38 * Math.sin(t * p.twinkleSpeed + p.phase);
+                const alpha = p.baseAlpha * twinkle;
+                const rgba = `${p.rgb[0]}, ${p.rgb[1]}, ${p.rgb[2]}`;
+
+                if (p.kind === 'glint') {
+                  drawGlintStar(p.x, p.y, p.radius, rgba, alpha, p.isGreen);
+                } else {
+                  const glowR = p.kind === 'bokeh' ? p.radius * 2.6 : p.radius * 3.0;
+                  const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, glowR);
+                  if (p.isGreen) {
+                    grad.addColorStop(0, `rgba(${rgba}, ${Math.min(1, alpha)})`);
+                    grad.addColorStop(0.45, `rgba(${rgba}, ${alpha * 0.38})`);
+                    grad.addColorStop(1, `rgba(${rgba}, 0)`);
+                  } else {
+                    grad.addColorStop(0, `rgba(255, 255, 255, ${Math.min(1, alpha * 0.96)})`);
+                    grad.addColorStop(0.42, `rgba(0, 148, 64, ${alpha * 0.32})`);
+                    grad.addColorStop(1, 'rgba(0, 148, 64, 0)');
+                  }
+                  ctx.fillStyle = grad;
+                  ctx.beginPath();
+                  ctx.arc(p.x, p.y, glowR, 0, Math.PI * 2);
+                  ctx.fill();
+
+                  if (p.kind === 'spark') {
+                    ctx.fillStyle = p.isGreen
+                      ? `rgba(255, 255, 255, ${Math.min(1, alpha * 0.86)})`
+                      : `rgba(0, 148, 64, ${Math.min(1, alpha * 0.45)})`;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.radius * 0.52, 0, Math.PI * 2);
+                    ctx.fill();
+                  }
+                }
+              }
+            }
+
+            function tick(nowMs) {
+              rafId = 0;
+              if (document.hidden || width <= 0 || height <= 0) return;
+              drawFrame(nowMs);
+              if (!REDUCED_MOTION) rafId = requestAnimationFrame(tick);
+            }
+
+            document.addEventListener('visibilitychange', () => {
+              if (!document.hidden && !REDUCED_MOTION && !rafId && width > 0 && height > 0) {
+                rafId = requestAnimationFrame(tick);
+              }
+            });
+
+            resize();
+          }
+
+          document.querySelectorAll('.club-backdrop-band').forEach((band) => {
+            const canvas = band.querySelector('canvas.band-particles');
+            attachBandParticles(band, canvas);
+          });
         })();
       })();
     </script>
