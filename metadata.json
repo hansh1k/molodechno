@@ -1,0 +1,6 @@
+{
+  "name": "Halden",
+  "description": "All-in-One CRM for Sales Teams — Sky Tear landing page with a cursor-torn paper sky.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
